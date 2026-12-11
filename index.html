@@ -172,6 +172,11 @@ svg#map{width:100%;height:100%;display:block}
   font-size:clamp(11px,1.6vmin,15px);flex:0 0 auto;
 }
 #eraPill:hover{background:#17324a}
+#muteBtn{
+  background:#102539;border:1px solid #22405c;color:#dce8f5;border-radius:9px;
+  padding:4px 9px;font-size:13px;line-height:1;cursor:pointer;font-family:inherit;
+}
+#muteBtn:hover{background:#17324a}
 #eraSheet{position:fixed;inset:0;z-index:45;display:none;place-items:center;background:rgba(4,10,16,.74)}
 #eraSheet.on{display:grid}
 #eraCard{background:linear-gradient(180deg,#122437,#0c1a28);border:1px solid #2a4a66;border-radius:18px;
@@ -192,6 +197,7 @@ svg#map{width:100%;height:100%;display:block}
   #brandText{display:none}
   #msg{text-align:right}
   #eraPill{padding:4px 9px;font-size:11px}
+  #muteBtn{padding:3px 7px;font-size:12px}
   #eraRow{gap:6px;margin-top:12px}
   .eraChip{padding:7px 11px}
 }
@@ -263,6 +269,7 @@ svg#map{width:100%;height:100%;display:block}
     </div>
     <div id="turnPill"><span id="turnDot"></span><span id="turnLabel">Your turn</span></div>
     <button id="eraPill" title="Change era">2026</button>
+    <button id="muteBtn" type="button" title="Sound on/off" aria-label="Sound on">&#128266;</button>
     <div id="msg">Pick a country to play</div>
     <div id="stats">
       <div class="stat you"><i></i><span class="num" id="sYou">0</span></div>
@@ -1320,16 +1327,68 @@ const C={}; MAP.list.forEach(c=>C[c.id]=c);
 const ELS={};
 
 /* ---------- sound ---------- */
-let AC=null;
-function beep(f,d,type){
+const AU={ctx:null,master:null,on:true,mus:null,step:0,next:0};
+function ac(){
+  if(!AU.ctx){
+    const K=window.AudioContext||window.webkitAudioContext;
+    if(!K) return null;
+    AU.ctx=new K();
+    AU.master=AU.ctx.createGain();
+    AU.master.gain.value=AU.on?.9:0;
+    AU.master.connect(AU.ctx.destination);
+  }
+  if(AU.ctx.state==='suspended') AU.ctx.resume();
+  return AU.ctx;
+}
+function tone(f,d,type,vol,when){
   try{
-    AC=AC||new (window.AudioContext||window.webkitAudioContext)();
-    const o=AC.createOscillator(), g=AC.createGain();
-    o.type=type||'triangle'; o.frequency.value=f;
-    g.gain.value=.05; o.connect(g); g.connect(AC.destination);
-    o.start(); g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);
-    o.stop(AC.currentTime+d);
+    const a=ac(); if(!a) return;
+    const t=when||a.currentTime;
+    const o=a.createOscillator(), g=a.createGain();
+    o.type=type||'triangle'; o.frequency.setValueAtTime(f,t);
+    g.gain.setValueAtTime(0.0001,t);
+    g.gain.exponentialRampToValueAtTime(vol||.05,t+.012);
+    g.gain.exponentialRampToValueAtTime(.0001,t+d);
+    o.connect(g); g.connect(AU.master);
+    o.start(t); o.stop(t+d+.03);
   }catch(e){}
+}
+function beep(f,d,type,vol){ tone(f,d,type,vol); }
+/* gentle marching loop, all generated here - no audio files */
+const MUS={
+  bpm:88,
+  mel:[0,392,0,440,0,523,440,0, 0,392,0,349,0,392,0,0,
+       0,523,0,587,0,523,440,0, 0,392,0,349,0,294,0,0],
+  bass:[131,131,175,175,131,131,98,98]
+};
+function musicStep(){
+  if(!AU.on||!AU.ctx) return;
+  const a=AU.ctx, spb=60/MUS.bpm/2;
+  while(AU.next<a.currentTime+0.5){
+    const i=AU.step%MUS.mel.length;
+    const f=MUS.mel[i];
+    if(f) tone(f,spb*1.4,'triangle',.035,AU.next);
+    if(i%2===0){
+      const b=MUS.bass[(AU.step/2)%MUS.bass.length|0];
+      tone(b,spb*1.7,'sine',.045,AU.next);
+    }
+    AU.next+=spb; AU.step++;
+  }
+}
+function startMusic(){
+  if(!AU.on) return;
+  const a=ac(); if(!a) return;
+  if(AU.mus) return;
+  AU.next=a.currentTime+.1;
+  AU.mus=setInterval(musicStep,180);
+}
+function stopMusic(){ if(AU.mus){ clearInterval(AU.mus); AU.mus=null; } }
+function setSound(on){
+  AU.on=on;
+  if(AU.master) AU.master.gain.value=on?.9:0;
+  const b=document.getElementById('muteBtn');
+  if(b){ b.textContent=on?'\u{1F50A}':'\u{1F507}'; b.setAttribute('aria-label',on?'Sound on':'Sound off'); }
+  if(on){ startMusic(); } else { stopMusic(); }
 }
 
 /* ---------- build ---------- */
@@ -1477,6 +1536,7 @@ function fx(from,to){
 }
 function attack(from,to,who){
   fx(from,to);
+  beep(220,.09,'sawtooth',.05);
   const e=ELS[to];
   e.g.classList.add('hit'); setTimeout(()=>e.g.classList.remove('hit'),420);
   if(S.army[from]>S.army[to]){
@@ -1484,7 +1544,8 @@ function attack(from,to,who){
     S.owner[to]=who; S.army[to]=Math.max(1,Math.ceil(total/2));
     S.army[from]=Math.max(1,Math.floor(total/2));
     setTimeout(()=>{ e.g.classList.add('taken'); setTimeout(()=>e.g.classList.remove('taken'),650); },260);
-    if(who==='p'){ say('You took '+C[to].name+'!'); beep(760,.1); setTimeout(()=>beep(1040,.12),90); }
+    if(who==='p'){ say('You took '+C[to].name+'!');
+      beep(760,.1); setTimeout(()=>beep(1040,.12),90); setTimeout(()=>beep(1310,.16),180); }
     else{ say('Enemy took '+C[to].name); beep(150,.2); }
     if(S.owner[to]==='p') S.sel=to;
   } else {
@@ -1541,8 +1602,11 @@ function showEnd(won){
 addBtn.addEventListener('click',addArmy);
 endBtn.addEventListener('click',endTurn);
 $('#againBtn').addEventListener('click',newGame);
-$('#playBtn').addEventListener('click',()=>{ startEl.classList.add('off'); beep(720,.1); });
+$('#playBtn').addEventListener('click',()=>{ startEl.classList.add('off'); beep(720,.1); startMusic(); });
+document.getElementById('muteBtn').addEventListener('click',e=>{
+  e.stopPropagation(); setSound(!AU.on); if(AU.on) beep(660,.08);
+});
 buildEraUI(); applyEra(); initZoom(); newGame();
 </script>
 </body>
-</html>
+  </html>
