@@ -91,6 +91,11 @@ svg#map{width:100%;height:100%;display:block}
 .leader{stroke:rgba(150,180,210,.5);stroke-width:.6;fill:none}
 
 /* attack fx */
+.fxdart{fill:var(--gold);stroke:#fff8dc;stroke-width:.8;transition:cx .4s ease-in,cy .4s ease-in}
+.fxring{fill:none;stroke:var(--gold);stroke-width:1.8;r:4;opacity:.95;animation:ringOut .55s ease-out forwards}
+@keyframes ringOut{to{r:16;opacity:0}}
+.c.sel .cpath{animation:selPulse 1.9s ease-in-out infinite}
+@keyframes selPulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.22)}}
 .fxline{stroke:var(--gold);stroke-width:1.6;stroke-dasharray:4 3;opacity:.9;
   animation:fly .5s linear infinite}
 @keyframes fly{to{stroke-dashoffset:-14}}
@@ -1317,7 +1322,7 @@ function initZoom(){
 }
 
 /* ================= state ================= */
-const S={phase:'pick',owner:{},army:{},sel:null,points:3,note:null,era:3};
+const S={phase:'pick',owner:{},army:{},sel:null,points:3,note:null,era:3,turns:0};
 const $=s=>document.querySelector(s);
 const svg=$('#map'), gLands=$('#lands'), gLabels=$('#labels'), gLeaders=$('#leaders'), gFx=$('#fx');
 const msgEl=$('#msg'), turnLabel=$('#turnLabel'), turnDot=$('#turnDot'),
@@ -1497,7 +1502,7 @@ function say(txt){
 /* ---------- setup ---------- */
 function newGame(){
   endEl.classList.remove('on');
-  S.phase='pick'; S.sel=null; S.points=3; S.note=null;
+  S.phase='pick'; S.sel=null; S.points=3; S.note=null; S.turns=0;
   Z.k=1; Z.cx=500; Z.cy=250; applyView();
   const E=ERAS[S.era];
   MAP.list.forEach(c=>{S.owner[c.id]=null;
@@ -1527,12 +1532,22 @@ function tap(id){
   if(!NEI[S.sel].includes(id)){ say('That country is not a neighbor'); beep(180,.12); return; }
   attack(S.sel,id,'p');
 }
+const NS='http://www.w3.org/2000/svg';
 function fx(from,to){
   const a=C[from], b=C[to];
-  const ln=document.createElementNS('http://www.w3.org/2000/svg','path');
+  const ln=document.createElementNS(NS,'path');
   ln.setAttribute('d',`M${a.cx} ${a.cy} L${b.cx} ${b.cy}`);
   ln.setAttribute('class','fxline'); gFx.appendChild(ln);
-  setTimeout(()=>ln.remove(),600);
+  const dot=document.createElementNS(NS,'circle');
+  dot.setAttribute('cx',a.cx); dot.setAttribute('cy',a.cy); dot.setAttribute('r','3.4');
+  dot.setAttribute('class','fxdart'); gFx.appendChild(dot);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    dot.setAttribute('cx',b.cx); dot.setAttribute('cy',b.cy);
+  }));
+  const ring=document.createElementNS(NS,'circle');
+  ring.setAttribute('cx',b.cx); ring.setAttribute('cy',b.cy);
+  ring.setAttribute('class','fxring'); gFx.appendChild(ring);
+  setTimeout(()=>{ ln.remove(); dot.remove(); ring.remove(); },620);
 }
 function attack(from,to,who){
   fx(from,to);
@@ -1564,7 +1579,7 @@ function endTurn(){
   S.phase='ai'; S.sel=null; render();
   setTimeout(()=>{
     ['e1','e2'].forEach(w=>{ if(S.phase!=='over') aiTurn(w); });
-    if(S.phase!=='over'){ S.phase='play'; S.points=reinforce(); S.note=null; }
+    if(S.phase!=='over'){ S.phase='play'; S.points=reinforce(); S.note=null; S.turns++; }
     render();
   },700);
 }
@@ -1590,7 +1605,10 @@ function checkEnd(){
 function showEnd(won){
   $('#endStars').textContent=won?'★ ★ ★':'★';
   $('#endTitle').textContent=won?'You win!':'You lost';
-  $('#endSub').textContent=won?'Every country is yours.':'The enemy took everything.';
+  const mine=ownedBy('p').length, all=MAP.list.length;
+  $('#endSub').textContent=won
+    ? 'Every country is yours - '+all+' countries in '+S.turns+' turns.'
+    : 'You held '+mine+' of '+all+' countries for '+S.turns+' turns.';
   $('#againBtn').textContent='PLAY AGAIN';
   endEl.classList.add('on');
   if(won){ beep(660,.14); setTimeout(()=>beep(880,.14),130); setTimeout(()=>beep(1180,.26),270); }
