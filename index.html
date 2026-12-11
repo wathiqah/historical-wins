@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow,noarchive,noimageindex">
+<meta name="theme-color" content="#0a1522">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Historical Wins">
+<link rel="manifest" href="data:application/manifest+json;charset=utf-8,{"name":"Historical Wins","short_name":"Hist. Wins","start_url":"/","scope":"/","display":"standalone","orientation":"landscape","background_color":"%230a1522","theme_color":"%230a1522","icons":[{"src":"data:image/png;base64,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","sizes":"192x192","type":"image/png","purpose":"any"},{"src":"data:image/png;base64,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","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}">
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAAI80lEQVR4nO3d3Y4URRjG8erJXMCiQU4HCbArJ+tHNFGjibrA3gI3oQYFwgUQMUH0JrgFMICJcuaJeACENcY9haO9gE30YG2YHaanq7qqut633v+PTKLJzkyz/Tz10TPMNK6gtdnmvyWfHzLs7T5sSj33aE9M2BFirFJkfRJCjxRyliHLAxN85JCjCEkfkOBjDCmLkOSBCD5KSFGESewDEH6UkiJ7UQUg/CgtNoODphCCD4mGLImCZwDCD6mGZDOoAIQf0oVm1LsAhB9ahGTVa820Nnub8EOdvd0/evPdOwMQfmjlk93o1wEAzVYWgNEf2vVluHONtHac8KMee/8s3w8snQEIP2rTlWn2ADDtlQIw+qNWy7LNDADTDhWA0R+1W8w4MwBMe1EARn9YMZ/1afsfzXifkAKIwRIIpk2cc+7I8XdY/sCUNvPMADCNAsA0CgDTKABMa9gAw7Ipl/9hGUsgmEYBYBoFgGnTEb8lCRCHGQCmTft/BDH++uWnqPuf/OzLREeCZZojb77L6wCJxIbdF6VIhwJEGCvwfSjEcBQgkJTQd6EMYSiAJ+nBX0QR/FCAFbSFvgtl6EYBlqgl+Isowqt4HWBBreF3ru6/21DMAP+zFg5mgwPmC2At+IusF6F57cR7Zguwc//H0ocgwqnPvyp9CMWY3QMQ/pcs/y7MvRfIysnefngr6Ofb34u12cDUEqjm8IcGvs/fF39P+nhSmSlAjeFPHfouNZfBRAFqC/9YwV9UYxGqL0BN4S8V/EU1FaHqq0CEP48TN94vfQjJVFsAwp9XLSWocgnkG37fYN3evBBxNHEkhn+e9uVQda8D9IV/SKDm71OyDEivqhmgK/y5RtHcZZA++rc0zwKTg88F0n8bO/y5H1uX8ud/6K26JVBrrHC2z8PSSKcqrgLt3L956P9LjMzMBjqpL4CE8Et4bgwzEbAMG3yTFP4cx6BhWXV780LxHMTc1M8ALQnhb0k6FqymtgA79272/1AFJM8C7bFpPhdqCzBP4ohb+1JI4jENobIAmkecoSQFbtmxaD0n6gqg9Redwu3NC0WL0Pf8Gs+NugIskrj8aeV8C8aYRShdvJxUvRKscYTJaT6Uqcs2NPA79266U198nfRYcpo2ril9DEhgMbChhUg5wmvKlKoZAP5qXbKkpmYP8PTeD6UPAZ40nSs1BQByUFGAVSOK5Kle8rHlpmUWUFEAIBcKANPEF8BnKpW41PA9punutcxHUo6GZdBU0SVbaCQ8X+JnAF+SZoHQ0b/mWUC6agrgnIwSSDgG+BNdgKd3w9eQpd8t6cvKqD/kHI5J+OcCDVOiBLHPWXchSueo+1bte4HaQOZ+u/SQ4Ncddl1EL4FSyDkbpH5sijG+ameAeSnfN89Spy7N6yc/EPnhuE/v3sj+HCU+Hr2vAPuzq8meS5LTWxdLH8JSJmaALmNvln1G/+nutWpLIJHpAqSQY0kT8piUJU71m+DcSgaQ8MdjBkhgf3Z19M3t/uxq5x6GV6P9UYBExizB1t7MuRUbeL7SyR9LoIT2Z1ezLku29mYH4Q8g+XOTJKAAGeQoQWjw51GCbpOmaZzEm3YpSxAT/lbpEpTOU9eNGSCjFCVIEf5W6RJIRAEyiylByvC3KMFhFMAgSvASBcgs5tLo3bXddAeCpXgdIILmF6K2H95ScZy5UYAB+pYQfHm2HiyBAoWsn31+tuT7edgLCC7A+tlvSh/CK0IDs2oNP/+q8apXkGvYB0g8ly2xBZAm5WjZFXbe3Tk+9gAj8gn41t6silFfC2YADylGf58XtdrnyfECWN9zWlXl5wKlNDQg7Sg+/w7OkMeav5/+GaF0jrpvomeA9bPflj6EKClG8jFngxykn0PRBSgtZnnQFdwhj6m9BJJRAJjG9wMgL+H5Ej8DrJ8rs4bMeXXEypWXUucuhPgCADlRAJimogAaptIUNH6vQRct50xFAcY2xhrdyj5AOjUF0DKiQNe5UlMAIIdJ4/T8sWDMfUCu5yqdk5A/qmaAjXOXSh8Cemg7R6oKYMUYswD/XvmAun8Qs3Huknvy8/elD6NKfVem+kqjbfR3zrnm6OkPRX5HWJ+cJRjrEmVfoHIdR4ovDVw8do3hd44lkGg5linz358cU7DY+0uhtgBaR5xQKUuQ48vDtx/eUn0u1BbAkhQlyBH+1uz6ZvLHHMvElf9nmYNvG+f1jjyhYkqQM/yt2fXN4nkYclM/A+QogdTLkGPdxxJ1l0GX2Th/yT25Y+PSqM8VHELvr4oCWEXQ4wn/XCD/28b5y8l/OQhVPgehN/V7gHkpS5BzdC01cud83t0rf2Z77JyqKoBzaUtQoxwl0Bp+5yosgHOUoE/KEmgOv3PONUfXP1L5XiAfT+5cj36M1NfOpW1ch/79tAe/VfVVoI3zl5OUoGYhb4yrJfTzqp4BWrElSDULSBv9+1hYSla5B1gUeyJTvhdHCwvhd85IAZyzc0JTsPS7MlMA5+JObIo3o2lgKfzOGdkDLDN0XxC6H9ASfmvBb5maAeYNPeEhgSb88jVvbHxscgZoPb793eD71vBuzLe2r5Q+hKLMF6AVUwSNrAe/RQEW1F4Egn+Y2T1Al5oDUvPfbShmgBVqmQ0IfjcK4ElbGQi9HwoQSHoRCH4YChBBShkI/XAUIKGxCkHg06EAmcWWgrDnRQFgGq8DwLTpweejADYxA8A0CgDTKABMm7IFgGWT548fUAGY9Pzxg4YlEEyjADCNAsA0CgDTJs4dbAZKHwgwpjbzzAAw7cXHoze8IACDXswAzx7/RgNgwnzWWQLBtEMFYBZA7RYzzgwA014pALMAarUs28wAMG1pAZgFUJuuTK8M+rEzn/CJEVDv2aPuAX3lEmjVHQEN+jLMHgCm9RaAWQBa+WTXO9zHznzKfgBqPHv0q1e2vZdAvg8IlBaS1aA9ACWAdKEZDd4EUwJINSSbUWFmXwAJYgblqMugzAYoLTaD0a8DUAKUkiJ7ScPLkghjSDnoZhm9KQJyyLHayLp8oQhIIecye7T1O2VAiLH2lkU3sJQCzpW9kPIfKygIQBNW4cwAAAAASUVORK5CYII=">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAAI80lEQVR4nO3d3Y4URRjG8erJXMCiQU4HCbArJ+tHNFGjibrA3gI3oQYFwgUQMUH0JrgFMICJcuaJeACENcY9haO9gE30YG2YHaanq7qqut633v+PTKLJzkyz/Tz10TPMNK6gtdnmvyWfHzLs7T5sSj33aE9M2BFirFJkfRJCjxRyliHLAxN85JCjCEkfkOBjDCmLkOSBCD5KSFGESewDEH6UkiJ7UQUg/CgtNoODphCCD4mGLImCZwDCD6mGZDOoAIQf0oVm1LsAhB9ahGTVa820Nnub8EOdvd0/evPdOwMQfmjlk93o1wEAzVYWgNEf2vVluHONtHac8KMee/8s3w8snQEIP2rTlWn2ADDtlQIw+qNWy7LNDADTDhWA0R+1W8w4MwBMe1EARn9YMZ/1afsfzXifkAKIwRIIpk2cc+7I8XdY/sCUNvPMADCNAsA0CgDTKABMa9gAw7Ipl/9hGUsgmEYBYBoFgGnTEb8lCRCHGQCmTft/BDH++uWnqPuf/OzLREeCZZojb77L6wCJxIbdF6VIhwJEGCvwfSjEcBQgkJTQd6EMYSiAJ+nBX0QR/FCAFbSFvgtl6EYBlqgl+Isowqt4HWBBreF3ru6/21DMAP+zFg5mgwPmC2At+IusF6F57cR7Zguwc//H0ocgwqnPvyp9CMWY3QMQ/pcs/y7MvRfIysnefngr6Ofb34u12cDUEqjm8IcGvs/fF39P+nhSmSlAjeFPHfouNZfBRAFqC/9YwV9UYxGqL0BN4S8V/EU1FaHqq0CEP48TN94vfQjJVFsAwp9XLSWocgnkG37fYN3evBBxNHEkhn+e9uVQda8D9IV/SKDm71OyDEivqhmgK/y5RtHcZZA++rc0zwKTg88F0n8bO/y5H1uX8ud/6K26JVBrrHC2z8PSSKcqrgLt3L956P9LjMzMBjqpL4CE8Et4bgwzEbAMG3yTFP4cx6BhWXV780LxHMTc1M8ALQnhb0k6FqymtgA79272/1AFJM8C7bFpPhdqCzBP4ohb+1JI4jENobIAmkecoSQFbtmxaD0n6gqg9Redwu3NC0WL0Pf8Gs+NugIskrj8aeV8C8aYRShdvJxUvRKscYTJaT6Uqcs2NPA79266U198nfRYcpo2ril9DEhgMbChhUg5wmvKlKoZAP5qXbKkpmYP8PTeD6UPAZ40nSs1BQByUFGAVSOK5Kle8rHlpmUWUFEAIBcKANPEF8BnKpW41PA9punutcxHUo6GZdBU0SVbaCQ8X+JnAF+SZoHQ0b/mWUC6agrgnIwSSDgG+BNdgKd3w9eQpd8t6cvKqD/kHI5J+OcCDVOiBLHPWXchSueo+1bte4HaQOZ+u/SQ4Ncddl1EL4FSyDkbpH5sijG+ameAeSnfN89Spy7N6yc/EPnhuE/v3sj+HCU+Hr2vAPuzq8meS5LTWxdLH8JSJmaALmNvln1G/+nutWpLIJHpAqSQY0kT8piUJU71m+DcSgaQ8MdjBkhgf3Z19M3t/uxq5x6GV6P9UYBExizB1t7MuRUbeL7SyR9LoIT2Z1ezLku29mYH4Q8g+XOTJKAAGeQoQWjw51GCbpOmaZzEm3YpSxAT/lbpEpTOU9eNGSCjFCVIEf5W6RJIRAEyiylByvC3KMFhFMAgSvASBcgs5tLo3bXddAeCpXgdIILmF6K2H95ScZy5UYAB+pYQfHm2HiyBAoWsn31+tuT7edgLCC7A+tlvSh/CK0IDs2oNP/+q8apXkGvYB0g8ly2xBZAm5WjZFXbe3Tk+9gAj8gn41t6silFfC2YADylGf58XtdrnyfECWN9zWlXl5wKlNDQg7Sg+/w7OkMeav5/+GaF0jrpvomeA9bPflj6EKClG8jFngxykn0PRBSgtZnnQFdwhj6m9BJJRAJjG9wMgL+H5Ej8DrJ8rs4bMeXXEypWXUucuhPgCADlRAJimogAaptIUNH6vQRct50xFAcY2xhrdyj5AOjUF0DKiQNe5UlMAIIdJ4/T8sWDMfUCu5yqdk5A/qmaAjXOXSh8Cemg7R6oKYMUYswD/XvmAun8Qs3Huknvy8/elD6NKfVem+kqjbfR3zrnm6OkPRX5HWJ+cJRjrEmVfoHIdR4ovDVw8do3hd44lkGg5linz358cU7DY+0uhtgBaR5xQKUuQ48vDtx/eUn0u1BbAkhQlyBH+1uz6ZvLHHMvElf9nmYNvG+f1jjyhYkqQM/yt2fXN4nkYclM/A+QogdTLkGPdxxJ1l0GX2Th/yT25Y+PSqM8VHELvr4oCWEXQ4wn/XCD/28b5y8l/OQhVPgehN/V7gHkpS5BzdC01cud83t0rf2Z77JyqKoBzaUtQoxwl0Bp+5yosgHOUoE/KEmgOv3PONUfXP1L5XiAfT+5cj36M1NfOpW1ch/79tAe/VfVVoI3zl5OUoGYhb4yrJfTzqp4BWrElSDULSBv9+1hYSla5B1gUeyJTvhdHCwvhd85IAZyzc0JTsPS7MlMA5+JObIo3o2lgKfzOGdkDLDN0XxC6H9ASfmvBb5maAeYNPeEhgSb88jVvbHxscgZoPb793eD71vBuzLe2r5Q+hKLMF6AVUwSNrAe/RQEW1F4Egn+Y2T1Al5oDUvPfbShmgBVqmQ0IfjcK4ElbGQi9HwoQSHoRCH4YChBBShkI/XAUIKGxCkHg06EAmcWWgrDnRQFgGq8DwLTpweejADYxA8A0CgDTKABMm7IFgGWT548fUAGY9Pzxg4YlEEyjADCNAsA0CgDTJs4dbAZKHwgwpjbzzAAw7cXHoze8IACDXswAzx7/RgNgwnzWWQLBtEMFYBZA7RYzzgwA014pALMAarUs28wAMG1pAZgFUJuuTK8M+rEzn/CJEVDv2aPuAX3lEmjVHQEN+jLMHgCm9RaAWQBa+WTXO9zHznzKfgBqPHv0q1e2vZdAvg8IlBaS1aA9ACWAdKEZDd4EUwJINSSbUWFmXwAJYgblqMugzAYoLTaD0a8DUAKUkiJ7ScPLkghjSDnoZhm9KQJyyLHayLp8oQhIIecye7T1O2VAiLH2lkU3sJQCzpW9kPIfKygIQBNW4cwAAAAASUVORK5CYII=">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Historical Wins — by Noah Elbanna</title>
+<style>
+:root{
+  --bg:#08111c; --sea:#0d1c2b; --sea2:#122536;
+  --land:#26394d; --land-line:#43678a;
+  --you:#35b06a; --you2:#227a42; --you-line:#8bf0b4;
+  --e1:#c8402f; --e1-2:#8a2a2a;
+  --e2:#7d55c7; --e2-2:#4e3585;
+  --gold:#f0c04a; --gold2:#b98b1f;
+  --ink:#e8eef6; --ink2:#9fb3c8;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{
+  font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  background:var(--bg); color:var(--ink); overflow:hidden;
+  user-select:none;-webkit-user-select:none;touch-action:manipulation;
+}
+#app{display:flex;flex-direction:column;height:100%;height:100dvh}
+
+/* ---------------- top bar ---------------- */
+#top{
+  flex:0 0 auto;display:flex;align-items:center;gap:10px;
+  padding:8px 14px;background:linear-gradient(180deg,#0f2032,#0b1826);
+  border-bottom:1px solid #1d3550;z-index:6;
+}
+#brand{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+#brand svg{display:block}
+#brandText{
+  font-family:Georgia,"Times New Roman",serif;font-weight:700;
+  font-size:clamp(11px,1.55vmin,15px);letter-spacing:.16em;color:var(--gold);
+  text-transform:uppercase;white-space:nowrap;
+}
+#turnPill{
+  display:flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;
+  background:#132a3f;border:1px solid #24455f;font-weight:700;
+  font-size:clamp(11px,1.6vmin,15px);white-space:nowrap;flex:0 0 auto;
+}
+#turnDot{width:9px;height:9px;border-radius:50%;background:var(--you);box-shadow:0 0 8px var(--you)}
+#msg{flex:1 1 auto;min-width:0;text-align:center;font-weight:700;
+  font-size:clamp(11px,1.6vmin,15px);color:var(--ink2);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#stats{display:flex;gap:6px;flex:0 0 auto}
+.stat{display:flex;align-items:center;gap:5px;background:#0f2233;border:1px solid #1e3a53;
+  border-radius:8px;padding:3px 8px;font-size:clamp(10px,1.4vmin,13px);font-weight:700}
+.stat i{width:9px;height:9px;border-radius:2px;display:block}
+.stat.you i{background:var(--you)} .stat.e1 i{background:var(--e1)} .stat.e2 i{background:var(--e2)}
+
+/* ---------------- map ---------------- */
+#mapWrap{position:relative;flex:1 1 auto;min-height:0;overflow:auto;background:
+  radial-gradient(120% 90% at 50% 40%,#0f2233 0%,#0a1522 60%,#071019 100%)}
+#mapBox{position:relative;width:100%;height:100%;min-width:0;display:grid;place-items:center}
+svg#map{width:100%;height:100%;display:block}
+.cpath{fill:var(--land);stroke:var(--land-line);stroke-width:.7;stroke-linejoin:round;
+  transition:fill .35s ease,stroke .2s ease;cursor:pointer}
+.c.you .cpath{fill:var(--you);stroke:var(--you-line)}
+.c.e1 .cpath{fill:var(--e1);stroke:#e08b8b}
+.c.e2 .cpath{fill:var(--e2);stroke:#b39be8}
+.c:hover .cpath{filter:brightness(1.25)}
+.c.sel .cpath{stroke:var(--gold);stroke-width:1.8;filter:drop-shadow(0 0 6px rgba(240,192,74,.85))}
+.c.can .cpath{stroke:var(--gold);stroke-width:1.3;stroke-dasharray:3 2;animation:dash 1s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-10}}
+.c.hit .cpath{animation:shake .4s ease}
+@keyframes shake{0%,100%{fill-opacity:1}25%{fill-opacity:.35}50%{fill-opacity:1}75%{fill-opacity:.5}}
+.c.taken .cpath{animation:flash .6s ease}
+@keyframes flash{0%{filter:brightness(2.2)}100%{filter:brightness(1)}}
+
+/* labels on map */
+.lbl{cursor:pointer}
+.lbl .bg{fill:rgba(6,16,26,.72);stroke:rgba(120,160,200,.35);stroke-width:.6}
+.lbl text{fill:#dce8f5;font-family:"Segoe UI",Arial,sans-serif;font-weight:700;font-size:9px;
+  paint-order:stroke;stroke:#061019;stroke-width:1.6px}
+.lbl .arm{font-size:9.5px;font-weight:800;fill:#fff}
+.c.you .lbl .bg{stroke:rgba(111,224,154,.75)}
+.c.e1 .lbl .bg{stroke:rgba(224,139,139,.7)}
+.c.e2 .lbl .bg{stroke:rgba(179,155,232,.75)}
+.c.sel .lbl .bg{stroke:var(--gold);stroke-width:1.2}
+.leader{stroke:rgba(150,180,210,.5);stroke-width:.6;fill:none}
+
+/* attack fx */
+.fxline{stroke:var(--gold);stroke-width:1.6;stroke-dasharray:4 3;opacity:.9;
+  animation:fly .5s linear infinite}
+@keyframes fly{to{stroke-dashoffset:-14}}
+
+/* ---------------- bottom bar ---------------- */
+#bottom{
+  flex:0 0 auto;display:flex;align-items:center;gap:10px;
+  padding:8px 14px calc(8px + env(safe-area-inset-bottom));
+  background:linear-gradient(0deg,#0b1826,#102234);border-top:1px solid #1d3550;z-index:6;
+}
+#selInfo{flex:1 1 auto;min-width:0;font-size:clamp(11px,1.55vmin,15px);color:var(--ink2);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#selInfo b{color:var(--ink)}
+.btn{
+  flex:0 0 auto;border:0;border-radius:12px;cursor:pointer;font-family:inherit;
+  font-weight:800;font-size:clamp(12px,1.7vmin,16px);padding:11px 16px;letter-spacing:.02em;
+}
+#addBtn{background:linear-gradient(180deg,#f4cf6b,#c99a24);color:#3a2703;
+  box-shadow:0 3px 0 #8a6a12}
+#addBtn:disabled{filter:grayscale(.7) brightness(.7);box-shadow:none}
+#endBtn{background:linear-gradient(180deg,#3f7fbf,#2b5c90);color:#fff;box-shadow:0 3px 0 #1c3f63}
+#endBtn:disabled{filter:grayscale(.7) brightness(.7);box-shadow:none}
+.btn:active:not(:disabled){transform:translateY(2px);box-shadow:none}
+#points{flex:0 0 auto;display:flex;align-items:center;gap:6px;background:#0f2233;
+  border:1px solid #2a4a66;border-radius:10px;padding:6px 10px;font-weight:800;
+  font-size:clamp(12px,1.7vmin,16px)}
+#points .dot{width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px rgba(240,192,74,.8)}
+
+/* ---------------- start screen ---------------- */
+#start{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:20px;
+  background:radial-gradient(70% 60% at 50% 35%,#16304a 0%,#0a1522 55%,#050b12 100%)}
+#start.off{display:none}
+#startInner{text-align:center}
+#logo{width:min(86vw,560px);height:auto;display:block;margin:0 auto}
+#startSub{
+  margin:10px 0 26px;font-family:Georgia,serif;font-style:italic;
+  font-size:clamp(14px,2.2vmin,21px);color:#b9c9d9;letter-spacing:.04em}
+#playBtn{
+  border:0;border-radius:14px;padding:16px 52px;cursor:pointer;font-family:inherit;
+  font-weight:900;font-size:clamp(17px,2.6vmin,24px);letter-spacing:.14em;
+  background:linear-gradient(180deg,#f6d47a,#c99a24);color:#2a1c02;
+  box-shadow:0 5px 0 #8a6a12,0 14px 30px rgba(0,0,0,.5);
+}
+#playBtn:active{transform:translateY(3px);box-shadow:0 2px 0 #8a6a12}
+#startTip{margin-top:20px;color:#6f869b;font-size:clamp(11px,1.5vmin,13px);letter-spacing:.04em}
+
+/* ---------------- end screen ---------------- */
+#end{position:fixed;inset:0;z-index:40;display:none;place-items:center;
+  background:rgba(4,10,16,.72);backdrop-filter:blur(3px)}
+#end.on{display:grid}
+#endCard{background:linear-gradient(180deg,#122437,#0c1a28);border:1px solid #2a4a66;
+  border-radius:20px;padding:28px 34px;text-align:center;max-width:86vw;
+  box-shadow:0 24px 60px rgba(0,0,0,.6)}
+#endCard h1{margin:0 0 6px;font-family:Georgia,serif;font-size:clamp(22px,4vmin,38px);color:var(--gold)}
+#endCard p{margin:0 0 20px;color:var(--ink2);font-size:clamp(12px,1.9vmin,17px)}
+#endStars{font-size:clamp(20px,3.6vmin,32px);letter-spacing:.18em;color:var(--gold);margin-bottom:10px}
+#againBtn{background:linear-gradient(180deg,#f6d47a,#c99a24);color:#2a1c02;border:0;
+  border-radius:12px;padding:12px 30px;font-family:inherit;font-weight:900;
+  font-size:clamp(14px,2vmin,18px);cursor:pointer;box-shadow:0 4px 0 #8a6a12}
+#againBtn:active{transform:translateY(2px);box-shadow:0 1px 0 #8a6a12}
+
+/* ---------------- narrow screens ---------------- */
+@media (max-width:700px){
+  #mapWrap{overflow-x:auto;overflow-y:hidden}
+  #mapBox{width:900px;height:100%;min-width:900px}
+  #stats .stat span.num{display:none}
+  #brandText{display:none}
+  #msg{text-align:right}
+}
+</style>
+</head>
+<body>
+
+<div id="start">
+  <div id="startInner">
+    <svg id="logo" viewBox="0 0 560 210" role="img" aria-label="Historical Wins">
+      <defs>
+        <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffe9a8"/>
+          <stop offset="45%" stop-color="#f0c04a"/>
+          <stop offset="100%" stop-color="#a97c17"/>
+        </linearGradient>
+        <linearGradient id="shield" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#1d3d5c"/>
+          <stop offset="100%" stop-color="#0e2135"/>
+        </linearGradient>
+      </defs>
+      <g transform="translate(280 8)">
+        <path d="M-34 0 H34 V34 C34 56 16 70 0 78 C-16 70 -34 56 -34 34 Z"
+              fill="url(#shield)" stroke="url(#gold)" stroke-width="2.4"/>
+        <path d="M0 12 l5.4 11.4 12.6 1.6 -9.2 8.7 2.3 12.5 -11.1 -6.1 -11.1 6.1 2.3 -12.5 -9.2 -8.7 12.6 -1.6 z"
+              fill="url(#gold)"/>
+        <g stroke="url(#gold)" stroke-width="1.6" fill="none" opacity=".95">
+          <path d="M-44 10 C-64 22 -70 46 -60 66"/>
+          <path d="M44 10 C64 22 70 46 60 66"/>
+        </g>
+        <g fill="url(#gold)" opacity=".95">
+          <ellipse cx="-50" cy="16" rx="5" ry="2.6" transform="rotate(-32 -50 16)"/>
+          <ellipse cx="-57" cy="30" rx="5" ry="2.6" transform="rotate(-16 -57 30)"/>
+          <ellipse cx="-60" cy="45" rx="5" ry="2.6" transform="rotate(-2 -60 45)"/>
+          <ellipse cx="-57" cy="59" rx="5" ry="2.6" transform="rotate(14 -57 59)"/>
+          <ellipse cx="50" cy="16" rx="5" ry="2.6" transform="rotate(32 50 16)"/>
+          <ellipse cx="57" cy="30" rx="5" ry="2.6" transform="rotate(16 57 30)"/>
+          <ellipse cx="60" cy="45" rx="5" ry="2.6" transform="rotate(2 60 45)"/>
+          <ellipse cx="57" cy="59" rx="5" ry="2.6" transform="rotate(-14 57 59)"/>
+        </g>
+      </g>
+      <text x="280" y="148" text-anchor="middle" fill="url(#gold)"
+            font-family="Georgia,'Times New Roman',serif" font-size="42" font-weight="bold"
+            letter-spacing="5">HISTORICAL</text>
+      <text x="280" y="184" text-anchor="middle" fill="url(#gold)"
+            font-family="Georgia,'Times New Roman',serif" font-size="42" font-weight="bold"
+            letter-spacing="14">WINS</text>
+      <g stroke="url(#gold)" stroke-width="1.2" opacity=".85">
+        <path d="M180 202 H270"/><path d="M290 202 H380"/>
+      </g>
+      <path d="M280 196.5 l5.5 5.5 -5.5 5.5 -5.5 -5.5 z" fill="url(#gold)"/>
+    </svg>
+    <div id="startSub">by Noah Elbanna</div>
+    <button id="playBtn">PLAY</button>
+    <div id="startTip">Tap a country, build armies, take the world.</div>
+  </div>
+</div>
+
+<div id="app">
+  <div id="top">
+    <div id="brand">
+      <svg width="22" height="24" viewBox="0 0 34 40" aria-hidden="true">
+        <path d="M2 2 H32 V18 C32 29 17 37 17 37 C17 37 2 29 2 18 Z"
+              fill="#12293f" stroke="#f0c04a" stroke-width="2"/>
+        <path d="M17 10 l2.7 5.7 6.3 .8 -4.6 4.4 1.1 6.2 -5.5 -3 -5.5 3 1.1 -6.2 -4.6 -4.4 6.3 -.8 z"
+              fill="#f0c04a"/>
+      </svg>
+      <div id="brandText">Historical Wins</div>
+    </div>
+    <div id="turnPill"><span id="turnDot"></span><span id="turnLabel">Your turn</span></div>
+    <div id="msg">Pick a country to play</div>
+    <div id="stats">
+      <div class="stat you"><i></i><span class="num" id="sYou">0</span></div>
+      <div class="stat e1"><i></i><span class="num" id="sE1">0</span></div>
+      <div class="stat e2"><i></i><span class="num" id="sE2">0</span></div>
+    </div>
+  </div>
+
+  <div id="mapWrap">
+    <div id="mapBox">
+      <svg id="map" viewBox="0 0 1000 500" preserveAspectRatio="xMidYMid meet" aria-label="World map">
+        <g id="lands"></g><g id="leaders"></g><g id="labels"></g><g id="fx"></g>
+      </svg>
+    </div>
+  </div>
+
+  <div id="bottom">
+    <div id="selInfo">Tap a country to begin</div>
+    <div id="points"><span class="dot"></span><span id="ptsNum">3</span></div>
+    <button class="btn" id="addBtn">+ ARMY</button>
+    <button class="btn" id="endBtn">END TURN</button>
+  </div>
+</div>
+
+<div id="end">
+  <div id="endCard">
+    <div id="endStars">★ ★ ★</div>
+    <h1 id="endTitle">You win!</h1>
+    <p id="endSub">Every country is yours.</p>
+    <button id="againBtn">PLAY AGAIN</button>
+  </div>
+</div>
+<script>
+
+const MAP={w:1000,h:500,list:[
+{id:"canada",name:"Canada",d:"M134.7 125.0 126.8 119.9 121.6 118.5 120.0 115.3 120.4 113.1 116.8 111.6 116.3 108.7 112.8 106.1 112.8 104.3 114.3 102.6 114.3 100.3 109.4 98.0 104.7 91.4 98.6 86.5 93.0 89.6 88.5 85.7 82.9 84.6 82.9 51.0 95.7 53.9 101.7 51.3 105.9 51.8 114.9 49.3 116.8 50.8 119.0 50.0 119.6 48.3 121.6 48.7 126.4 51.9 130.2 49.4 130.6 52.1 134.1 51.6 135.2 50.5 138.7 50.7 149.7 53.5 156.4 53.9 160.3 55.7 156.3 57.5 161.4 58.3 171.6 57.2 174.6 59.4 177.7 57.5 174.8 56.0 176.7 54.8 182.4 54.3 187.6 57.1 190.8 56.8 195.8 58.4 204.4 57.9 204.1 55.7 206.7 55.1 211.1 56.3 211.1 59.7 212.9 56.8 215.2 56.9 216.5 53.3 210.1 49.7 210.3 45.7 213.7 43.1 217.5 43.7 220.3 45.3 224.2 49.3 221.7 51.1 227.0 51.8 227.0 55.4 230.8 52.6 234.2 54.9 233.4 57.6 236.1 60.0 241.2 54.3 241.4 50.4 249.6 51.2 253.5 53.0 253.7 54.8 251.5 56.7 253.5 58.6 253.2 60.3 247.6 62.8 243.6 63.4 240.7 62.3 236.2 68.7 232.9 71.1 228.8 71.3 226.6 72.8 226.4 75.1 223.0 75.6 216.5 82.5 215.3 85.3 215.2 89.5 219.4 90.1 222.0 96.1 226.0 95.4 231.3 97.0 236.2 100.0 242.8 102.5 250.6 103.0 250.2 106.1 251.1 109.7 253.1 113.7 257.4 117.1 259.6 116.0 261.1 112.3 259.6 106.6 257.6 104.8 262.2 103.1 265.4 100.6 267.0 98.1 266.8 95.7 264.9 92.7 261.4 90.0 264.8 86.2 262.6 77.4 264.5 76.6 272.4 77.9 274.7 77.0 280.9 80.3 281.8 81.7 286.9 81.9 287.7 89.4 290.4 90.0 292.4 92.1 296.6 90.1 301.2 84.5 310.3 96.5 309.1 98.8 315.5 102.8 321.9 104.9 323.0 107.9 325.3 108.4 326.4 109.7 326.6 113.8 322.5 116.4 317.8 117.6 314.2 120.6 309.4 121.1 296.0 120.6 293.6 123.2 290.0 124.8 282.6 132.8 285.0 132.2 289.6 127.5 295.6 124.5 299.8 124.2 302.4 125.9 299.7 128.3 301.5 134.9 305.2 136.6 309.9 136.1 312.8 132.1 313.0 134.7 314.8 136.0 311.3 138.3 302.2 141.9 299.0 144.5 296.8 144.2 296.7 141.2 301.6 138.2 293.9 138.8 292.0 136.8 292.0 131.9 290.8 130.9 288.8 131.5 287.9 130.5 285.7 133.2 283.8 137.6 281.7 138.4 281.4 139.3 271.8 139.3 266.2 144.2 260.8 144.2 259.5 144.8 260.2 146.9 249.5 151.2 248.2 149.7 251.0 144.4 249.9 138.0 246.9 136.4 247.2 135.7 245.3 133.9 244.0 134.1 243.2 132.5 233.2 127.5 230.6 128.5 226.2 127.6 223.9 128.1 216.2 126.2 214.8 123.6 213.8 123.6 213.8 125.0 142.9 125.0Z M260.7 41.6 263.4 40.2 273.6 43.7 274.0 45.2 279.3 44.4 282.3 46.7 289.2 48.1 291.7 49.6 294.4 52.9 289.1 54.6 300.4 57.7 304.5 61.0 309.0 61.2 308.1 63.7 303.1 67.9 299.6 66.3 295.1 62.9 291.4 63.3 291.0 65.4 299.1 70.1 300.9 73.6 300.0 76.2 289.2 72.3 296.2 77.6 296.7 78.8 282.8 75.3 279.3 73.6 280.3 72.6 271.9 69.0 271.9 70.0 263.7 70.6 261.3 69.4 263.2 66.8 274.4 66.2 273.4 65.0 274.4 63.2 278.1 59.7 276.3 56.9 266.1 53.9 267.9 53.0 264.9 50.8 260.1 49.4 258.6 50.5 253.4 50.9 243.0 50.1 232.3 48.5 230.0 47.3 232.9 45.6 228.9 45.6 228.0 42.0 230.2 38.8 233.1 37.4 240.5 36.4 238.4 38.7 240.6 40.9 243.3 38.1 250.5 36.6 255.4 40.3 255.0 42.6Z M224.0 7.5 237.2 6.1 241.4 4.8 248.1 6.0 250.2 4.1 259.1 3.1 277.6 2.7 297.6 3.5 309.0 4.9 308.9 5.9 292.4 8.9 298.6 8.9 287.2 12.1 282.3 15.0 266.0 16.7 269.9 17.2 267.9 17.8 270.3 19.6 257.8 24.3 258.2 25.1 263.1 24.9 263.2 25.8 255.5 27.9 248.1 26.9 239.7 27.5 230.0 26.9 229.7 25.2 235.0 24.4 233.5 21.8 242.9 23.1 239.0 20.8 234.4 20.1 236.7 18.7 241.8 17.9 242.6 16.6 238.6 15.2 237.3 13.4 247.4 13.9 251.9 12.6 235.4 12.4 224.7 8.7Z",cx:195.5,cy:93.8},
+{id:"usa",name:"USA",d:"M134.7 125.0 213.8 125.0 213.8 123.6 214.8 123.6 216.2 126.2 223.9 128.1 226.2 127.6 230.6 128.5 233.2 127.5 243.2 132.5 244.0 134.1 245.3 133.9 247.2 135.7 246.9 136.4 249.9 138.0 251.0 144.4 248.2 149.7 249.5 151.2 260.2 146.9 259.5 144.8 260.8 144.2 266.2 144.2 271.8 139.3 281.4 139.3 281.7 138.4 283.8 137.6 285.7 133.2 287.9 130.5 288.8 131.5 290.8 130.9 292.0 131.9 292.0 136.8 294.4 140.0 285.4 144.0 283.4 146.9 283.4 148.8 284.3 150.7 285.5 150.8 285.2 149.5 286.0 150.3 285.8 151.3 275.1 153.8 279.3 153.1 280.2 153.8 276.2 154.9 274.4 154.5 273.6 155.5 274.4 155.6 273.8 158.2 271.7 160.9 269.9 158.9 271.3 162.8 268.7 167.1 269.4 164.5 267.9 163.1 267.6 160.2 267.0 161.7 267.6 164.0 265.7 163.4 267.7 164.6 269.4 173.0 267.5 175.7 264.6 176.7 259.8 180.4 253.3 187.7 253.4 192.7 257.0 204.0 256.8 207.8 255.2 210.4 253.8 210.0 249.4 201.8 249.6 198.0 248.8 196.1 245.4 192.5 242.5 194.2 238.9 191.4 230.9 191.7 229.7 192.3 230.8 195.4 230.3 195.9 226.1 195.9 223.9 194.0 221.4 194.5 219.4 193.6 215.2 194.7 208.2 200.6 207.5 204.7 208.2 207.6 207.1 207.7 202.8 205.8 201.4 201.6 197.3 195.1 195.3 193.6 192.9 193.7 191.1 196.5 188.7 195.5 187.3 194.4 185.6 190.6 181.4 186.6 176.5 186.6 176.5 188.1 168.5 188.1 157.7 183.8 157.9 183.1 151.1 183.8 150.6 182.0 147.1 178.5 141.1 176.4 140.7 174.4 138.0 170.9 135.7 165.1 132.2 160.9 131.8 158.0 130.3 156.0 130.8 150.0 129.9 147.3 131.7 137.4 131.2 132.6 129.5 127.9 129.8 127.2 133.9 128.4 135.5 131.8 136.2 130.9 135.7 127.9Z",cx:202.7,cy:158.9},
+{id:"mexico",name:"Mexico",d:"M151.1 183.8 157.9 183.1 157.7 183.8 168.5 188.1 176.5 188.1 176.5 186.6 181.4 186.6 185.6 190.6 187.3 194.4 188.7 195.5 191.1 196.5 192.9 193.7 195.3 193.6 197.3 195.1 201.4 201.6 202.8 205.8 208.2 207.6 206.6 213.3 206.6 221.8 208.0 226.3 211.7 232.8 214.7 233.7 215.9 235.2 224.5 232.6 226.4 231.1 227.8 225.0 232.7 223.2 237.0 223.1 237.7 223.8 235.4 229.8 235.9 230.5 234.8 234.8 234.0 233.9 232.9 234.0 231.9 236.1 225.7 236.4 225.7 238.4 224.4 238.4 227.3 241.4 227.2 242.6 223.6 242.6 222.2 245.5 222.2 248.1 219.0 244.2 215.2 242.1 209.8 244.1 205.7 242.5 197.6 238.7 194.5 236.0 190.0 234.7 185.7 231.0 183.6 227.0 184.6 226.7 185.0 223.5 182.8 218.7 176.0 210.1 173.5 208.6 173.5 205.6 170.3 203.0 169.6 200.5 168.1 200.2 165.1 196.6 162.4 188.7 157.8 186.4 158.1 192.3 166.8 204.8 169.6 213.2 170.9 213.3 173.1 216.6 171.3 218.5 170.6 216.3 165.2 211.6 164.9 207.1 158.7 203.1 157.0 201.0 158.4 200.9 159.5 198.0 155.7 194.4 152.2 187.0Z",cx:192.6,cy:214.5},
+{id:"brazil",name:"Brazil",d:"M333.2 420.6 332.4 418.6 333.7 416.9 332.0 414.5 322.9 407.5 321.1 407.9 328.1 399.6 332.4 396.2 332.5 393.3 331.1 391.2 329.6 391.9 330.6 385.8 329.6 385.1 327.4 385.6 326.3 379.8 324.4 378.9 323.2 379.6 320.2 378.9 320.4 374.0 319.5 372.1 320.4 371.3 320.1 369.3 321.4 364.9 320.8 362.7 319.2 361.7 319.3 358.2 313.8 358.1 312.7 353.9 313.6 353.8 312.8 349.2 309.4 348.2 305.2 345.1 302.0 344.5 298.9 341.3 299.0 334.9 295.3 335.5 290.7 339.3 285.4 339.7 284.1 339.3 284.3 333.9 282.0 336.0 279.5 335.9 278.4 334.0 276.5 333.8 277.1 332.3 274.3 326.9 275.1 324.7 276.8 323.7 277.5 318.8 283.4 315.2 286.0 315.4 287.4 304.0 285.7 300.7 285.7 298.1 287.9 297.8 287.9 296.5 286.3 296.1 286.2 293.9 291.8 294.0 292.7 292.7 294.1 296.0 294.6 295.5 296.2 297.4 298.4 297.2 304.7 292.1 304.5 291.4 302.1 291.1 301.8 286.4 300.5 285.5 305.4 286.5 311.5 283.8 312.6 282.4 312.2 281.4 313.7 281.3 314.3 282.1 314.0 283.7 315.6 285.9 314.4 290.2 315.3 293.6 317.1 295.3 318.5 295.5 321.9 293.0 325.7 293.5 325.8 291.0 328.3 291.0 331.2 292.5 332.1 291.5 333.1 292.7 334.5 292.4 338.1 285.2 339.1 285.0 341.4 293.2 342.9 293.8 343.0 296.3 340.9 299.2 341.7 300.3 346.8 300.8 346.9 304.4 349.1 302.1 357.4 305.5 358.8 307.6 358.3 309.6 361.7 308.5 367.2 310.4 371.5 310.3 375.7 313.2 379.4 317.2 384.0 318.4 385.0 319.5 386.5 326.2 385.3 332.1 375.2 346.6 373.5 363.8 372.6 365.2 372.1 370.0 369.2 374.7 368.7 378.3 366.4 379.9 365.7 382.0 362.6 382.0 358.1 383.4 352.9 386.0 349.6 388.9 347.2 392.4 347.2 397.1 346.0 402.4 344.0 404.4 340.9 410.7 336.4 415.2 335.1 418.6Z",cx:334.1,cy:338.6},
+{id:"argentina",name:"Argentina",d:"M321.1 407.9 318.6 423.0 322.2 426.0 321.8 428.5 323.6 430.0 323.5 431.8 320.7 436.4 316.5 438.3 307.6 438.7 308.2 445.3 306.4 446.5 303.5 447.0 300.8 445.7 299.7 446.7 300.1 450.2 302.0 451.3 303.6 450.2 304.4 452.0 301.8 453.1 299.5 455.3 298.4 460.8 295.7 460.9 293.4 462.7 292.6 465.4 295.4 468.0 298.2 468.7 297.2 471.9 293.8 473.9 292.0 478.1 289.3 479.5 288.2 481.2 289.1 484.9 291.0 487.0 280.2 485.7 279.1 483.7 279.1 481.0 277.2 481.2 276.2 479.9 276.0 476.1 278.1 474.6 279.1 472.3 278.7 470.5 281.3 462.7 281.0 460.6 282.2 459.9 281.9 458.6 280.6 457.9 281.5 456.4 280.2 455.0 279.6 450.9 280.7 450.2 280.2 445.8 281.7 439.0 283.4 437.7 282.5 430.9 284.7 428.6 284.6 425.6 286.2 422.1 286.2 418.8 284.2 412.0 285.9 408.3 285.7 404.9 286.7 401.6 290.6 396.1 289.7 394.7 290.2 387.6 293.3 385.8 294.0 381.2 296.4 378.0 300.1 378.8 301.8 381.4 302.9 378.5 306.2 378.7 311.9 385.3 314.2 385.8 320.6 389.9 321.0 391.4 318.2 396.9 324.3 398.4 326.6 397.8 329.2 395.1 329.6 391.9 331.1 391.2 332.5 393.3 332.4 396.2 324.9 403.0Z",cx:299.6,cy:425.8},
+{id:"colombia",name:"Colombia",d:"M294.6 295.5 294.1 296.0 292.7 292.7 291.8 294.0 286.2 293.9 286.3 296.1 287.9 296.5 287.9 297.8 285.7 298.1 285.7 300.7 287.4 304.0 286.0 315.4 283.7 313.4 285.6 309.7 283.4 308.1 276.9 308.2 275.3 304.5 271.1 300.2 270.4 300.5 267.7 298.5 264.5 298.6 263.8 297.1 260.4 295.1 260.0 294.0 261.1 293.7 261.6 290.6 263.1 290.4 265.3 286.3 264.3 285.4 264.8 279.1 263.2 274.2 263.6 272.5 264.5 272.7 265.0 271.7 264.4 269.6 266.2 269.1 269.5 266.3 270.1 262.1 271.7 260.4 273.5 260.3 273.7 259.6 276.0 259.9 280.7 255.6 282.5 256.7 281.9 257.9 280.1 258.5 277.4 262.7 276.3 267.3 277.7 267.6 278.7 270.0 278.7 273.5 280.1 275.0 285.4 275.1 287.5 278.2 292.3 277.6 293.3 278.2 291.9 283.9 293.4 288.1 292.0 289.9 293.8 292.0Z",cx:276.9,cy:286.0},
+{id:"peru",name:"Peru",d:"M286.0 315.4 283.4 315.2 277.5 318.8 276.8 323.7 275.1 324.7 274.3 326.9 277.1 332.3 276.5 333.8 278.4 334.0 279.5 335.9 282.0 336.0 284.3 333.9 284.1 339.3 287.1 339.1 289.5 344.9 288.7 351.6 287.6 353.4 288.1 354.7 287.5 355.9 288.7 358.9 286.1 364.6 284.6 365.5 281.8 363.5 281.5 362.0 268.5 352.3 267.4 349.4 267.8 348.3 257.8 325.7 253.6 321.9 254.5 320.3 253.1 316.9 254.0 314.4 256.3 312.2 255.9 315.8 258.2 315.9 259.4 317.7 261.0 316.2 263.3 310.7 266.8 309.3 269.9 305.6 270.8 303.3 270.4 300.5 271.1 300.2 275.3 304.5 276.9 308.2 283.4 308.1 285.6 309.7 283.7 313.4 284.6 313.5Z",cx:273.2,cy:332.8},
+{id:"uk",name:"United Kingdom",d:"M476.9 109.3 477.3 107.2 475.3 104.9 471.9 104.3 471.2 103.4 472.2 101.8 471.3 100.8 469.8 102.5 469.6 99.0 468.1 97.2 469.2 93.5 471.4 90.6 477.1 90.6 474.1 94.5 480.1 94.0 479.4 96.9 476.8 100.1 479.8 100.3 482.5 104.9 484.5 105.5 487.1 111.0 490.5 111.6 490.2 113.9 488.7 115.0 489.9 116.8 487.3 118.7 478.6 119.6 477.3 118.9 475.4 120.6 472.7 120.2 470.7 121.6 469.2 120.9 473.4 117.1 476.0 116.3 471.5 115.7 470.7 114.3 473.7 113.2 472.1 111.3 472.6 108.9Z",cx:478.1,cy:107.6},
+{id:"france",name:"France",d:"M503.4 123.3 508.9 124.9 507.0 129.9 505.0 130.2 505.1 131.1 503.0 133.1 502.9 134.7 504.3 134.2 505.3 135.7 506.0 138.1 505.0 139.2 505.7 141.9 507.3 142.4 507.0 144.0 504.4 146.0 498.7 145.0 494.6 146.2 494.2 148.3 490.9 148.8 487.7 147.2 486.7 147.9 481.4 146.3 480.3 144.9 481.8 142.8 482.3 135.7 477.2 130.1 472.9 128.7 472.6 126.1 476.3 125.4 481.1 126.3 480.2 122.2 482.9 123.8 489.5 121.0 490.4 118.0 492.9 117.3 493.3 118.6 494.6 118.6 498.0 121.8 499.4 121.5 502.6 123.4Z M338.1 285.2 334.5 292.4 329.9 291.7 331.4 287.1 330.1 282.5 331.5 279.4 334.6 280.7 337.6 283.7Z",cx:492.4,cy:133.5},
+{id:"germany",name:"Germany",d:"M526.1 108.0 526.7 109.8 525.9 110.8 528.6 117.5 526.6 117.4 520.7 120.5 521.5 123.0 524.6 125.4 522.5 127.5 522.7 130.5 520.4 129.6 515.8 130.1 515.4 131.1 510.1 129.2 509.5 130.0 507.0 129.9 508.9 124.9 504.7 124.3 503.4 123.3 503.0 121.0 502.8 114.8 504.5 114.8 505.3 113.5 506.0 108.2 508.4 108.0 508.9 108.8 510.9 107.1 510.1 103.7 514.1 103.6 514.1 105.0 517.0 105.8 517.0 107.1 521.5 105.5 524.7 106.9Z",cx:515.1,cy:117.4},
+{id:"spain",name:"Spain",d:"M464.4 167.5 464.2 166.3 465.6 164.0 464.6 163.0 465.4 160.6 464.3 158.5 465.5 158.2 466.1 153.2 467.5 152.2 466.7 150.4 462.8 150.7 462.1 149.0 459.9 150.4 460.0 147.9 458.9 146.3 462.9 143.8 480.3 144.9 481.4 146.3 486.7 147.9 487.7 147.2 490.9 148.8 494.2 148.3 494.4 150.4 491.7 152.8 488.0 153.5 484.9 159.6 486.0 161.6 484.4 163.2 483.8 165.6 481.6 166.3 479.6 169.0 473.2 169.0 470.4 171.6 469.0 171.3 467.1 168.1Z",cx:475.4,cy:155.9},
+{id:"italy",name:"Italy",d:"M515.6 132.5 517.3 133.0 520.4 131.7 521.1 133.0 525.2 133.9 525.5 137.2 523.3 136.7 520.9 137.9 520.7 140.7 521.7 142.5 524.4 144.3 525.8 147.3 529.0 150.2 531.2 150.1 531.9 150.9 531.1 151.6 535.8 154.0 538.5 156.5 538.0 157.8 536.4 156.2 533.9 155.6 532.7 157.9 534.8 159.2 534.4 161.1 533.2 161.3 531.7 164.3 530.5 164.6 531.7 160.8 529.8 157.0 517.7 148.7 515.7 146.7 514.9 143.1 511.1 141.5 507.0 144.0 507.3 142.4 505.7 141.9 505.0 139.2 506.0 138.1 505.3 135.7 507.9 136.3 509.5 135.1 511.3 135.6 512.0 134.1 515.3 134.0Z M527.9 163.8 530.1 163.5 528.9 169.2 521.2 165.7 521.6 163.8 525.0 164.2Z M510.6 153.9 512.0 152.8 513.7 155.4 513.3 160.1 512.0 159.9 510.9 161.0 509.8 160.1 509.0 153.7Z",cx:520.6,cy:144.7},
+{id:"poland",name:"Poland",d:"M552.8 107.5 553.7 111.8 552.0 112.5 554.4 118.9 550.1 123.3 550.8 124.9 547.5 123.3 542.4 124.2 540.9 123.0 539.7 123.4 538.3 121.5 536.1 121.3 535.9 120.1 533.9 119.7 533.5 120.7 531.9 119.9 532.1 118.9 528.6 117.5 525.9 110.8 526.7 109.8 526.1 108.0 528.0 107.0 536.1 104.1 538.9 104.7 539.1 105.6 552.1 106.4Z",cx:540.9,cy:113.8},
+{id:"sweden",name:"Sweden",d:"M517.2 89.8 520.9 85.3 521.8 81.1 520.0 79.3 519.8 74.5 521.7 71.2 524.5 71.3 525.5 69.8 524.4 68.6 533.6 57.1 536.4 57.1 537.1 55.1 542.5 55.7 542.9 53.3 544.7 53.2 553.0 57.4 553.0 62.9 554.0 64.3 549.1 65.3 546.3 67.8 546.8 70.0 536.7 75.9 534.6 80.9 539.4 85.4 536.8 89.5 533.8 90.3 532.7 96.3 531.1 99.6 527.6 99.3 526.0 102.1 522.7 102.3 519.4 94.9Z",cx:533.1,cy:75.7},
+{id:"turkey",name:"Turkey",d:"M613.6 167.2 612.3 167.9 611.3 166.9 607.9 166.5 598.6 168.9 594.8 168.2 591.6 169.2 590.7 168.5 590.5 170.5 589.0 172.1 587.9 170.4 589.0 169.1 584.9 168.6 582.9 170.6 578.6 171.0 576.3 169.1 573.2 169.0 572.5 170.5 570.6 170.9 567.8 169.0 564.7 169.1 563.0 165.5 560.9 163.5 562.3 160.8 560.5 159.1 563.7 155.6 568.1 155.5 569.3 152.8 574.7 153.3 578.1 150.9 581.5 149.9 586.2 149.9 595.3 153.8 601.1 153.5 604.4 151.7 607.5 151.5 610.2 153.2 610.4 156.2 613.7 158.2 611.7 159.2 612.6 163.3 612.1 164.4 613.6 167.2Z",cx:586.8,cy:160.7},
+{id:"morocco",name:"Morocco",d:"M479.5 174.4 482.5 183.4 482.0 184.8 478.2 185.4 475.3 187.0 475.2 189.7 471.8 191.1 470.7 192.9 465.5 194.4 460.9 197.0 460.6 203.1 457.9 204.1 453.2 204.0 450.0 211.5 446.0 215.4 445.1 220.3 443.6 223.2 437.1 223.5 440.0 215.3 442.6 212.4 444.5 206.2 446.4 204.9 449.7 199.9 452.3 199.5 458.4 193.1 457.7 188.7 459.1 183.7 461.0 181.3 466.0 178.2 468.8 172.3 470.9 172.3 472.6 173.8 478.3 174.4Z",cx:461.7,cy:193.3},
+{id:"egypt",name:"Egypt",d:"M591.0 221.4 557.1 221.4 557.1 195.6 556.3 192.7 557.0 190.5 556.6 189.0 557.6 187.3 561.4 187.2 568.3 189.7 571.7 187.6 574.2 187.3 576.3 187.8 577.0 189.5 577.7 188.4 582.2 189.4 583.6 188.5 585.5 194.6 583.3 200.6 582.6 201.3 580.4 198.5 578.1 193.7 583.2 206.6 587.7 214.5 587.2 217.5 590.5 220.7Z",cx:571.0,cy:205.3},
+{id:"nigeria",name:"Nigeria",d:"M493.4 277.6 493.5 269.6 496.3 264.1 496.2 255.2 498.2 250.9 501.3 250.5 505.2 253.2 508.0 252.3 511.5 254.2 517.1 252.2 520.9 253.4 523.8 251.6 525.7 255.5 527.4 256.8 526.9 258.7 524.5 261.4 519.3 275.1 517.3 276.3 515.7 274.8 514.6 274.9 512.1 277.0 510.0 283.0 504.9 284.9 502.6 284.8 498.1 277.6 495.9 277.6Z",cx:508.6,cy:265.9},
+{id:"ethiopia",name:"Ethiopia",d:"M622.3 271.4 614.2 282.1 610.5 282.3 607.9 284.8 606.1 284.9 605.3 286.0 603.3 286.0 602.2 284.8 599.6 286.3 598.7 287.8 594.6 287.1 591.0 284.1 589.0 284.1 588.0 282.9 588.0 280.9 586.6 280.3 584.9 276.4 581.6 272.5 579.9 272.2 580.8 270.2 582.4 270.1 583.6 262.0 584.9 261.0 586.5 256.8 588.2 255.1 589.8 248.5 593.1 249.2 594.0 246.6 595.8 248.2 597.4 247.4 602.6 249.6 606.7 255.2 604.7 258.5 605.0 260.5 607.9 261.0 607.3 262.2 610.5 267.2 619.9 271.4Z",cx:598.7,cy:269.1},
+{id:"kenya",name:"Kenya",d:"M597.7 316.7 593.6 313.1 593.4 311.1 582.6 303.4 582.6 299.6 585.8 293.2 582.9 284.8 586.6 280.3 588.0 280.9 588.0 282.9 589.0 284.1 591.0 284.1 594.6 287.1 598.7 287.8 599.6 286.3 602.2 284.8 603.3 286.0 605.3 286.0 602.8 290.1 602.8 303.1 604.5 306.0 600.8 309.2 598.9 315.5Z",cx:593.7,cy:297.9},
+{id:"drc",name:"DR Congo",d:"M569.5 316.1 570.3 323.3 572.0 325.3 573.5 329.8 567.8 330.5 567.0 332.7 567.6 334.3 566.8 342.1 569.5 344.1 570.3 343.5 570.6 347.3 568.4 347.3 566.2 343.8 564.0 343.3 563.3 341.5 561.6 342.6 559.3 342.1 558.3 340.5 555.2 340.2 555.0 339.1 549.0 339.6 547.8 326.0 544.3 326.1 544.6 324.8 543.1 324.8 541.2 325.6 540.0 328.5 538.5 328.0 535.6 328.8 532.4 321.0 523.9 320.9 520.9 321.8 520.5 320.7 521.8 317.8 523.6 317.4 524.6 316.1 526.1 316.1 527.4 317.8 531.4 312.6 531.4 309.7 532.6 306.2 536.1 301.5 538.7 285.0 541.3 282.0 545.5 284.6 549.7 285.6 551.0 283.2 552.3 283.5 555.5 281.8 557.5 282.4 559.0 281.2 563.9 281.3 565.7 284.3 566.9 284.7 570.6 283.6 573.8 287.5 573.6 291.6 574.8 292.1 571.1 297.9 568.6 310.1 569.4 311.8Z",cx:553.1,cy:310.2},
+{id:"southafrica",name:"South Africa",d:"M532.4 402.1 533.8 400.3 535.4 402.8 538.5 403.7 542.6 401.6 542.6 388.5 545.0 392.4 545.4 395.8 547.4 395.5 552.3 390.2 554.9 391.7 559.0 391.0 559.8 388.2 561.4 387.9 563.2 384.2 569.8 378.9 574.8 379.5 576.9 387.0 576.7 392.3 574.4 391.9 573.4 395.5 575.1 397.4 576.8 397.1 577.3 395.5 579.5 395.5 578.5 401.1 571.6 411.2 564.2 418.7 559.7 420.2 559.4 421.2 550.2 420.9 541.8 424.4 538.2 421.9 536.9 416.5 537.9 415.8 537.8 413.1 534.5 406.7Z",cx:557.5,cy:403.4},
+{id:"saudi",name:"Saudi Arabia",d:"M585.6 195.2 588.8 195.7 590.7 193.3 592.9 192.8 594.3 191.0 591.4 187.5 597.7 185.1 601.1 186.1 605.4 188.6 613.5 195.8 621.3 196.4 622.0 198.1 624.0 198.0 625.2 201.1 629.0 204.7 629.3 208.5 630.9 211.6 632.5 212.0 634.3 217.9 642.9 219.7 643.5 218.9 644.8 221.4 642.9 228.6 634.3 232.1 626.0 233.5 623.4 235.1 621.3 238.9 620.0 239.5 619.3 238.3 610.8 238.1 609.7 237.2 609.2 240.5 607.9 241.6 602.7 230.4 599.4 227.4 597.5 224.0 597.3 219.4 595.7 215.4 592.8 213.3 591.2 208.6 586.1 199.8 584.7 199.8 585.2 196.6Z",cx:612.9,cy:213.8},
+{id:"iran",name:"Iran",d:"M624.5 193.1 622.9 191.2 622.9 189.3 622.0 189.3 622.4 186.8 621.0 184.0 617.5 182.1 615.5 178.7 616.1 175.9 617.6 174.7 617.4 172.6 615.5 171.5 612.1 164.4 612.6 163.3 611.7 159.2 613.7 158.2 615.6 161.2 617.6 161.6 623.0 158.6 623.9 159.7 622.9 161.4 625.4 163.1 626.3 165.8 629.0 166.5 631.0 168.3 635.0 168.9 639.5 168.0 644.3 164.4 649.5 164.2 655.0 166.4 658.2 169.5 660.4 169.7 660.6 172.7 658.7 179.7 659.9 180.3 658.7 182.2 659.8 187.3 662.0 187.9 662.2 190.2 659.6 193.5 662.2 197.5 664.9 199.1 665.0 202.2 666.4 202.8 666.6 204.4 662.5 206.3 661.4 210.4 649.7 208.1 648.5 203.7 647.1 203.1 642.0 205.4 638.6 204.2 635.7 201.5 632.9 200.5 628.9 192.3 627.4 192.9 625.5 191.7Z",cx:640.8,cy:183.9},
+{id:"iraq",name:"Iraq",d:"M597.7 185.1 596.5 180.8 602.9 177.1 604.0 172.8 603.7 170.1 607.9 166.5 611.3 166.9 612.3 167.9 613.6 167.2 615.5 171.5 617.4 172.6 617.6 174.7 616.1 175.9 615.5 178.7 617.5 182.1 621.0 184.0 622.4 186.8 622.0 189.3 622.9 189.3 622.9 191.2 624.5 193.1 620.9 192.6 618.8 196.1 613.5 195.8 605.4 188.6 601.1 186.1Z",cx:610.7,cy:182.0},
+{id:"pakistan",name:"Pakistan",d:"M708.1 173.2 705.3 176.2 702.2 176.8 697.8 175.9 696.4 177.4 698.4 183.0 700.7 184.7 698.3 186.8 698.3 189.4 690.8 200.3 687.5 200.0 684.3 203.8 686.2 205.4 688.7 213.0 682.4 213.0 680.5 215.4 678.4 214.5 675.4 209.2 661.4 210.4 662.5 206.3 666.6 204.4 666.4 202.8 665.0 202.2 664.9 199.1 662.2 197.5 659.6 193.5 664.4 195.3 671.6 194.7 675.3 193.3 675.4 190.2 677.0 188.2 679.1 188.2 679.4 187.2 682.6 187.1 683.8 186.1 683.6 183.9 684.8 181.8 686.6 180.9 685.5 178.5 688.2 178.6 688.9 176.0 690.3 174.5 689.3 171.2 691.0 169.6 700.5 167.4 702.6 169.0 703.4 171.8Z",cx:684.0,cy:193.0},
+{id:"india",name:"India",d:"M763.8 199.1 763.2 203.3 761.2 202.6 757.5 205.1 757.6 207.1 754.6 214.8 752.4 214.0 751.9 220.4 750.5 221.3 749.0 215.6 748.2 215.6 747.7 217.9 746.2 216.1 747.1 214.0 748.3 213.8 749.6 210.8 742.6 209.8 742.4 207.3 738.8 205.5 737.7 208.0 739.8 209.9 737.4 212.5 739.1 213.5 738.7 215.6 740.1 221.2 739.7 222.5 734.2 223.2 734.4 225.9 732.9 228.0 728.7 230.4 720.6 239.2 720.5 240.9 715.2 243.2 714.4 245.9 715.1 253.5 713.9 256.9 713.9 263.0 712.4 263.2 711.1 265.9 712.0 267.1 709.4 268.1 707.3 271.6 704.6 268.2 702.1 259.6 699.6 254.5 698.4 247.8 695.8 242.9 693.2 223.7 689.1 225.9 687.1 225.4 683.3 221.1 684.7 219.8 683.9 218.4 680.5 215.4 682.4 213.0 688.7 213.0 686.2 205.4 684.3 203.8 687.5 200.0 690.8 200.3 698.3 189.4 698.3 186.8 700.7 184.7 698.4 183.0 696.4 177.4 697.8 175.9 702.2 176.8 705.3 176.2 708.1 173.2 711.2 177.4 710.9 180.3 712.0 182.2 711.9 184.0 709.9 183.5 710.7 187.4 717.5 192.2 715.6 193.8 714.5 197.2 723.7 202.3 727.6 202.7 729.3 204.5 737.3 205.7 737.5 200.4 739.2 199.7 739.5 203.2 742.1 204.6 748.7 204.1 748.9 202.0 747.7 200.8 750.0 200.4 755.9 195.4 758.3 196.3 760.3 194.8 761.7 197.0 760.7 198.5Z",cx:713.1,cy:218.1},
+{id:"china",name:"China",d:"M715.0 148.8 714.8 146.7 716.8 145.8 714.2 139.6 721.3 137.4 723.4 131.0 729.0 132.1 730.6 130.5 730.8 126.9 733.1 126.6 736.4 123.9 737.2 126.4 739.6 128.3 743.7 129.7 745.6 132.5 744.5 136.7 745.6 138.3 752.8 139.4 758.0 142.0 761.0 147.4 770.0 148.1 773.8 147.6 780.9 150.3 784.3 150.3 785.6 151.4 788.9 149.5 797.8 148.1 801.2 146.9 805.2 143.8 803.9 141.2 805.4 138.9 809.9 140.0 817.1 136.7 821.2 133.3 827.6 133.2 827.9 132.0 823.0 128.3 820.8 129.7 816.4 129.5 815.7 128.1 819.1 121.8 822.5 123.2 826.5 120.9 826.5 119.3 830.7 114.4 830.6 112.4 829.1 111.6 831.4 109.8 835.0 109.2 838.8 109.1 845.6 111.5 850.4 122.3 855.4 123.4 858.8 126.0 860.0 129.3 864.3 129.3 871.5 126.9 868.9 131.4 867.9 135.3 866.0 138.8 862.5 138.1 860.1 139.4 860.8 142.5 860.4 146.7 859.0 146.8 859.0 148.6 857.1 146.5 856.0 148.5 851.6 150.0 852.0 151.9 849.6 151.8 848.2 150.7 846.2 153.2 840.8 157.4 831.6 161.1 833.1 159.4 832.5 158.0 834.8 155.6 833.3 153.8 827.5 157.5 825.8 159.8 823.0 160.0 821.5 161.7 823.0 164.1 825.4 164.7 825.5 166.3 827.7 167.3 830.9 164.7 835.3 166.2 835.8 168.1 831.7 169.1 827.6 172.8 826.1 175.3 829.2 177.3 830.3 180.8 834.0 186.8 834.0 189.5 832.2 190.4 832.9 192.3 834.5 193.5 833.4 199.2 831.8 199.5 824.7 212.3 816.8 218.6 813.6 219.0 811.9 220.6 810.9 219.5 809.3 221.2 802.2 223.6 801.3 227.4 799.7 227.6 798.9 225.0 799.6 223.6 791.6 222.1 790.2 220.6 790.6 218.6 788.0 217.9 786.7 216.6 784.2 218.5 779.2 218.9 776.1 220.3 776.6 224.4 775.1 224.3 774.7 222.0 772.6 223.0 769.3 221.0 770.1 218.0 768.3 217.3 767.6 214.1 764.6 214.7 764.9 210.4 767.6 207.4 767.7 201.8 765.5 198.8 760.7 198.5 761.7 197.0 760.3 194.8 758.3 196.3 755.9 195.4 750.0 200.4 747.7 200.8 742.9 198.9 739.5 202.5 739.2 199.7 737.5 200.4 730.9 199.3 726.4 197.0 725.4 195.3 720.9 192.4 718.6 191.3 717.5 192.2 710.7 187.4 709.9 183.5 711.9 184.0 712.0 182.2 710.9 180.3 711.2 177.4 708.1 173.2 703.4 171.8 702.6 169.0 699.9 166.4 699.6 162.9 696.9 162.5 696.2 159.2 697.0 158.4 696.6 157.5 699.4 155.8 701.3 155.1 704.4 155.6 705.4 153.3 709.1 152.9 710.1 151.5 714.6 149.6Z",cx:782.5,cy:169.3},
+{id:"japan",name:"Japan",d:"M891.1 160.1 888.5 163.7 888.5 167.3 887.4 170.2 887.9 172.0 886.4 174.5 882.8 176.2 877.8 176.4 873.7 180.5 871.8 179.1 871.7 176.4 866.7 177.2 863.3 178.9 860.0 179.0 862.9 181.6 861.0 187.7 859.1 189.2 857.7 187.8 858.4 184.6 856.6 183.5 855.5 181.1 858.2 180.0 864.6 173.5 870.3 172.4 873.4 173.1 876.4 166.8 878.3 168.5 884.1 163.5 885.9 159.1 885.4 155.1 886.6 152.9 889.6 152.2 891.2 157.2Z M898.9 143.0 900.9 141.5 901.6 145.5 897.3 146.5 894.8 150.0 890.3 147.6 888.8 151.5 885.6 151.5 885.2 148.0 886.6 145.2 889.7 145.0 891.3 137.3 894.7 141.0 896.9 142.2Z M863.9 180.5 865.5 178.4 867.1 178.8 868.3 177.3 870.4 178.0 870.8 179.3 869.2 181.4 868.0 180.3 866.5 181.1 865.8 183.2 863.9 182.2Z",cx:876.8,cy:171.4},
+{id:"korea",name:"S. Korea",d:"M846.2 165.2 847.7 165.0 848.8 163.4 852.0 163.0 852.4 162.1 855.6 168.6 855.6 172.7 854.5 174.7 847.1 177.2 847.3 172.6 846.0 168.8 848.2 168.2Z",cx:850.9,cy:169.9},
+{id:"vietnam",name:"Vietnam",d:"M783.8 262.5 786.3 261.1 789.3 260.9 788.0 258.7 792.8 255.9 793.0 245.7 792.3 243.2 786.0 233.3 782.6 231.2 785.2 229.0 784.1 225.9 780.6 225.8 777.6 219.8 779.2 218.9 784.2 218.5 786.7 216.6 788.0 217.9 790.6 218.6 790.2 220.6 791.6 222.1 794.4 223.0 790.6 226.1 788.2 229.5 787.6 231.9 792.5 240.4 796.8 245.4 798.1 252.0 797.7 258.3 786.2 269.3 785.1 267.0 785.9 264.6Z",cx:789.4,cy:240.5},
+{id:"thailand",name:"Thailand",d:"M786.3 249.0 783.7 248.5 780.0 249.2 778.1 252.2 778.8 256.5 776.2 254.8 773.8 254.9 774.2 252.1 771.7 252.1 771.5 256.0 769.0 264.4 769.2 267.0 771.1 267.1 772.7 273.5 777.5 277.8 776.6 279.2 774.7 279.7 774.5 277.8 772.2 276.3 771.7 276.9 767.2 270.1 766.7 272.2 766.5 268.0 770.2 257.5 768.9 250.6 766.3 246.0 767.2 245.3 768.3 242.2 763.9 234.1 765.1 233.5 766.4 229.6 768.5 229.5 771.8 227.1 773.0 228.2 773.2 230.3 775.1 230.5 774.5 237.5 777.5 235.3 780.0 235.9 780.6 234.6 782.7 234.9 784.9 237.8 785.1 241.3 787.4 244.4 787.3 247.4Z",cx:774.3,cy:246.4},
+{id:"indonesia",name:"Indonesia",d:"M822.5 285.2 820.9 288.4 823.0 291.8 822.5 293.5 825.7 296.8 822.3 297.2 821.4 299.6 821.5 302.9 818.7 305.3 817.6 314.3 817.1 313.1 813.9 314.7 812.8 312.5 810.7 312.3 809.3 311.1 805.9 312.4 804.9 310.7 800.6 310.5 800.2 305.7 798.8 304.7 797.4 301.6 797.3 295.2 799.0 292.8 799.5 295.2 801.5 297.2 805.1 296.8 808.2 294.7 810.9 295.7 813.2 294.9 816.8 284.6 820.0 284.6Z M783.9 303.9 785.4 308.4 787.5 308.7 788.9 310.9 788.1 320.9 784.9 321.0 778.8 315.1 775.4 310.0 771.8 302.3 769.3 299.3 767.4 293.5 764.9 291.2 763.4 288.2 758.2 282.2 758.0 280.4 759.8 280.6 764.2 281.3 773.3 292.5 776.2 292.6 780.2 298.0 782.4 299.6 781.3 302.5 782.9 303.8Z M888.6 309.3 888.7 332.6 886.1 329.6 883.2 328.9 882.5 329.9 878.9 330.0 880.1 327.1 881.9 326.1 879.8 319.3 874.3 316.2 871.9 315.9 867.6 312.6 866.8 314.4 865.7 314.7 865.0 311.8 862.8 310.1 867.9 308.9 867.7 307.9 863.5 307.9 862.4 305.8 859.8 305.1 858.6 303.3 862.5 302.5 863.9 301.3 868.5 302.8 869.8 309.9 872.7 312.0 875.1 308.2 878.4 306.1 880.9 306.1 885.5 308.6Z M836.9 296.9 840.2 296.7 843.0 294.1 843.5 294.9 841.2 298.5 839.1 299.2 836.4 298.5 829.1 299.2 828.7 301.9 831.2 305.0 832.8 303.4 838.1 302.2 837.9 303.8 836.6 303.3 835.4 305.4 832.9 306.8 835.6 311.4 835.1 312.6 837.6 316.7 837.6 319.1 836.1 320.1 835.0 318.9 836.3 315.9 833.5 317.3 832.8 316.3 833.2 315.0 831.1 312.9 831.3 309.4 829.4 310.5 829.8 319.7 828.0 320.3 826.8 319.2 827.6 315.9 827.1 312.5 825.9 312.5 825.1 310.0 828.7 298.0 831.1 295.3 833.3 296.4Z M795.7 322.9 796.1 324.2 801.5 324.6 802.2 323.1 807.5 324.8 808.5 327.1 812.8 327.8 816.3 329.9 813.0 331.3 809.9 329.8 804.3 329.7 796.3 327.3 795.1 327.7 789.9 326.3 789.4 324.7 786.8 324.5 788.7 321.1 792.2 321.3 794.5 322.7Z",cx:811.5,cy:300.9},
+{id:"philippines",name:"Philippines",d:"M835.2 234.9 834.8 236.4 835.8 239.0 835.0 241.9 833.3 243.1 833.5 248.8 836.3 248.8 839.9 250.8 840.2 255.2 836.9 251.6 836.2 252.9 834.4 250.8 831.8 251.3 830.4 250.5 831.4 248.1 830.6 247.3 830.2 248.6 828.8 246.5 828.2 241.6 829.4 242.7 830.6 233.9 834.1 234.9 835.0 234.0Z M846.8 269.9 847.2 274.3 846.3 277.6 845.2 274.0 843.9 275.8 844.8 278.4 844.0 280.1 840.6 278.0 839.8 275.4 840.7 273.7 838.9 272.0 838.0 273.5 836.6 273.4 834.5 275.4 834.1 274.3 835.2 271.3 838.5 269.0 839.5 270.6 841.7 269.6 842.2 268.0 844.2 267.9 844.0 265.1 846.4 266.8 846.6 268.6Z M844.3 256.6 845.1 260.5 842.9 259.6 843.6 263.0 842.3 263.8 842.2 261.3 841.3 261.1 840.9 258.9 842.5 259.2 842.5 257.9 840.8 255.2 843.5 255.2Z M836.0 264.4 837.0 261.1 838.6 260.9 838.1 263.3 840.2 259.9 839.9 263.3 838.0 266.7 837.1 267.8 835.4 265.3Z",cx:833.0,cy:243.7},
+{id:"australia",name:"Australia",d:"M846.1 415.1 840.6 417.7 839.0 421.0 828.3 421.3 822.9 425.2 818.9 425.1 814.4 422.1 814.4 420.1 816.3 418.8 816.3 412.9 814.7 409.3 814.4 405.2 809.5 393.3 810.8 394.8 809.8 391.5 812.1 393.9 812.0 392.1 809.7 387.1 811.0 382.4 810.7 380.3 811.9 377.7 812.1 380.4 813.3 378.0 819.2 373.9 821.3 374.1 826.4 371.3 831.0 370.3 835.0 365.0 835.2 361.6 837.2 358.6 838.4 361.7 839.6 361.0 838.6 359.3 839.5 357.5 840.7 358.3 841.1 355.6 843.3 352.4 844.8 351.8 844.8 350.8 846.1 351.2 846.1 350.3 848.8 349.3 852.5 353.1 856.1 353.5 855.5 351.5 858.1 347.7 857.7 346.8 858.9 344.8 860.6 343.5 864.5 343.3 864.4 341.4 862.4 340.3 863.9 339.7 867.3 342.1 872.3 343.7 875.7 342.3 877.0 344.1 875.2 347.5 874.2 347.6 874.5 349.0 872.9 353.6 880.9 360.0 883.2 360.9 883.6 362.0 886.3 363.3 888.2 362.0 889.4 358.5 890.6 353.7 890.5 344.3 892.9 338.1 895.8 345.8 896.9 352.0 898.8 350.6 901.1 353.5 901.4 358.2 904.0 367.7 911.0 372.8 910.6 373.7 912.3 375.9 913.4 379.8 914.5 379.0 915.7 380.6 916.4 380.0 916.9 383.8 922.4 390.2 923.2 393.1 923.1 397.4 924.5 400.4 922.5 413.0 921.3 416.3 919.2 418.0 915.2 427.4 914.3 433.7 912.6 434.9 909.4 435.0 903.8 439.4 899.6 437.2 900.1 435.3 896.0 438.6 887.5 435.8 885.7 433.6 884.5 429.1 883.1 427.6 880.3 427.2 881.3 425.5 880.6 422.8 879.2 425.3 876.7 425.9 879.7 420.1 879.5 417.5 875.3 421.8 874.3 424.6 872.0 423.1 872.1 421.2 868.8 417.3 869.4 416.5 860.9 412.5 855.8 412.8 848.9 415.3Z",cx:869.6,cy:391.3},
+{id:"newzealand",name:"New Zealand",d:"M970.5 455.6 974.6 451.8 977.4 446.3 979.4 444.6 980.7 447.6 982.7 446.2 983.6 449.2 979.2 454.9 980.2 456.6 978.0 456.7 975.6 458.0 973.2 464.0 969.5 466.6 961.9 465.1 961.5 463.8 963.0 461.1 966.6 457.6 968.4 456.9Z M991.1 443.1 988.6 447.5 986.4 448.9 984.7 447.4 986.4 444.5 985.4 442.5 982.4 441.1 982.4 439.8 984.5 438.6 984.8 433.5 983.8 430.5 979.0 423.3 980.0 423.0 981.6 425.0 983.8 425.9 986.7 432.9 986.7 430.5 988.0 431.4 988.5 434.1 992.7 435.6 994.3 434.2 995.8 434.6 994.2 439.9 992.0 439.8 991.5 442.4Z",cx:972.9,cy:457.1},
+]};
+/* ---------- flags (drawn, not emoji) ---------- */
+const R=(x,y,w,h,f)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/>`;
+const ST=(cx,cy,r,f)=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${f}"/>`;
+function star(cx,cy,r,f,rot){
+  let p='';
+  for(let i=0;i<10;i++){
+    const a=(rot||-Math.PI/2)+i*Math.PI/5, rr=i%2?r*0.42:r;
+    p+=(cx+rr*Math.cos(a)).toFixed(2)+','+(cy+rr*Math.sin(a)).toFixed(2)+' ';
+  }
+  return `<polygon points="${p}" fill="${f}"/>`;
+}
+function crescent(cx,cy,r,f,bg){
+  return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${f}"/><circle cx="${cx+r*0.42}" cy="${cy}" r="${r*0.82}" fill="${bg}"/>`;
+}
+function union(x,y,s){
+  return `<g transform="translate(${x} ${y}) scale(${s})">
+    ${R(0,0,20,13,'#00247d')}
+    <path d="M0 0 L20 13 M20 0 L0 13" stroke="#fff" stroke-width="2.4"/>
+    <path d="M0 0 L20 13 M20 0 L0 13" stroke="#cf142b" stroke-width="1.1"/>
+    ${R(0,5.5,20,2,'#fff')}${R(8.8,0,2.4,13,'#fff')}
+    ${R(0,6.2,20,0.8,'#cf142b')}${R(9.5,0,1,13,'#cf142b')}
+  </g>`;
+}
+function flag(id){
+  switch(id){
+    case 'usa': return `<g>${R(0,0,20,13,'#fff')}
+      ${[0,2,4,6,8,10,12].map(y=>R(0,y*13/13,20,13/13*1,'#b22234')).join('')}
+      ${R(0,0,8.6,7,'#3c3b6e')}
+      ${[...Array(3)].map((_,r)=>[...Array(4)].map((_,c)=>ST(1.3+c*2,1.2+r*2.2,0.55,'#fff')).join('')).join('')}</g>`;
+    case 'uk': return union(0,0,1);
+    case 'australia': return `<g>${R(0,0,20,13,'#00247d')}${union(0,0,0.55)}
+      ${star(15,3.4,1.5,'#fff')}${star(17.2,7,1.2,'#fff')}${star(13.2,8.4,1.2,'#fff')}
+      ${star(15.6,10.8,1.1,'#fff')}${star(9.6,6.4,1,'#fff')}</g>`;
+    case 'newzealand': return `<g>${R(0,0,20,13,'#00247d')}${union(0,0,0.55)}
+      ${star(15.4,3.6,1.4,'#cf142b')}${star(17.2,7.2,1.2,'#cf142b')}${star(13.6,8.6,1.2,'#cf142b')}
+      ${star(15.8,10.9,1.1,'#cf142b')}</g>`;
+    case 'france': return `<g>${R(0,0,6.7,13,'#0055a4')}${R(6.7,0,6.6,13,'#fff')}${R(13.3,0,6.7,13,'#ef4135')}</g>`;
+    case 'italy': return `<g>${R(0,0,6.7,13,'#009246')}${R(6.7,0,6.6,13,'#fff')}${R(13.3,0,6.7,13,'#ce2b37')}</g>`;
+    case 'peru': return `<g>${R(0,0,6.7,13,'#d91023')}${R(6.7,0,6.6,13,'#fff')}${R(13.3,0,6.7,13,'#d91023')}</g>`;
+    case 'mexico': return `<g>${R(0,0,6.7,13,'#006847')}${R(6.7,0,6.6,13,'#fff')}${R(13.3,0,6.7,13,'#ce1126')}
+      ${ST(10,6.5,1.9,'#7a5230')}</g>`;
+    case 'nigeria': return `<g>${R(0,0,6.7,13,'#008751')}${R(6.7,0,6.6,13,'#fff')}${R(13.3,0,6.7,13,'#008751')}</g>`;
+    case 'germany': return `<g>${R(0,0,20,4.34,'#000')}${R(0,4.34,20,4.33,'#dd0000')}${R(0,8.67,20,4.33,'#ffce00')}</g>`;
+    case 'poland': return `<g>${R(0,0,20,6.5,'#fff')}${R(0,6.5,20,6.5,'#dc143c')}</g>`;
+    case 'indonesia': return `<g>${R(0,0,20,6.5,'#ce1126')}${R(0,6.5,20,6.5,'#fff')}</g>`;
+    case 'spain': return `<g>${R(0,0,20,3.25,'#aa151b')}${R(0,3.25,20,6.5,'#f1bf00')}${R(0,9.75,20,3.25,'#aa151b')}
+      ${R(5,5,3,3,'#aa151b')}</g>`;
+    case 'colombia': return `<g>${R(0,0,20,6.5,'#fcd116')}${R(0,6.5,20,3.25,'#003893')}${R(0,9.75,20,3.25,'#ce1126')}</g>`;
+    case 'egypt': return `<g>${R(0,0,20,4.34,'#ce1126')}${R(0,4.34,20,4.33,'#fff')}${R(0,8.67,20,4.33,'#000')}
+      ${R(9.2,5.6,1.6,2.4,'#c09300')}</g>`;
+    case 'iran': return `<g>${R(0,0,20,4.34,'#239f40')}${R(0,4.34,20,4.33,'#fff')}${R(0,8.67,20,4.33,'#da0000')}
+      ${R(8.5,5.4,3,2.2,'#da0000')}</g>`;
+    case 'iraq': return `<g>${R(0,0,20,4.34,'#ce1126')}${R(0,4.34,20,4.33,'#fff')}${R(0,8.67,20,4.33,'#000')}
+      ${R(7,5.6,6,1.4,'#007a3d')}</g>`;
+    case 'ethiopia': return `<g>${R(0,0,20,4.34,'#078930')}${R(0,4.34,20,4.33,'#fcdd09')}${R(0,8.67,20,4.33,'#da121a')}
+      ${ST(10,6.5,2.4,'#0f47af')}</g>`;
+    case 'thailand': return `<g>${R(0,0,20,2.2,'#a51931')}${R(0,2.2,20,2.2,'#f4f5f8')}${R(0,4.4,20,4.2,'#2d2a4a')}
+      ${R(0,8.6,20,2.2,'#f4f5f8')}${R(0,10.8,20,2.2,'#a51931')}</g>`;
+    case 'kenya': return `<g>${R(0,0,20,4.1,'#000')}${R(0,4.1,20,0.8,'#fff')}${R(0,4.9,20,3.2,'#bb0000')}
+      ${R(0,8.1,20,0.8,'#fff')}${R(0,8.9,20,4.1,'#006600')}
+      <ellipse cx="10" cy="6.5" rx="2.6" ry="2" fill="#bb0000" stroke="#fff" stroke-width=".5"/></g>`;
+    case 'sweden': return `<g>${R(0,0,20,13,'#006aa7')}${R(6,0,2.6,13,'#fecc00')}${R(0,5.2,20,2.6,'#fecc00')}</g>`;
+    case 'japan': return `<g>${R(0,0,20,13,'#fff')}${ST(10,6.5,3.9,'#bc002d')}</g>`;
+    case 'korea': return `<g>${R(0,0,20,13,'#fff')}
+      <circle cx="10" cy="6.5" r="3.4" fill="#cd2e3a"/>
+      <path d="M6.6 6.5 a3.4 3.4 0 0 0 6.8 0 a1.7 1.7 0 0 1 -3.4 0 a1.7 1.7 0 0 0 -3.4 0z" fill="#0047a0"/>
+      <path d="M6.6 6.5 a3.4 3.4 0 0 1 6.8 0 a1.7 1.7 0 0 0 -3.4 0 a1.7 1.7 0 0 1 -3.4 0z" fill="#cd2e3a"/>
+      </g>`;
+    case 'brazil': return `<g>${R(0,0,20,13,'#009b3a')}
+      <polygon points="10,1.4 18.6,6.5 10,11.6 1.4,6.5" fill="#fedf00"/>${ST(10,6.5,2.6,'#002776')}</g>`;
+    case 'canada': return `<g>${R(0,0,20,13,'#fff')}${R(0,0,4.6,13,'#d52b1e')}${R(15.4,0,4.6,13,'#d52b1e')}
+      <path d="M10 2.2 l1.1 2.4 1.9-.9 -0.6 2.3 2.1 .4 -1.6 1.6 1.6 1.5 -2.2 .5 .3 1.6 -2.1 -1 -.2 2.1 -.2 -2.1 -2.1 1 .3 -1.6 -2.2 -.5 1.6 -1.5 -1.6 -1.6 2.1 -.4 -.6 -2.3 1.9 .9z" fill="#d52b1e"/></g>`;
+    case 'china': return `<g>${R(0,0,20,13,'#de2910')}${star(4.4,3.8,2.4,'#ffde00')}
+      ${star(8.2,1.9,0.9,'#ffde00')}${star(9.6,3.6,0.9,'#ffde00')}${star(9.6,5.8,0.9,'#ffde00')}${star(8.2,7.4,0.9,'#ffde00')}</g>`;
+    case 'vietnam': return `<g>${R(0,0,20,13,'#da251d')}${star(10,6.5,3.6,'#ffff00')}</g>`;
+    case 'turkey': return `<g>${R(0,0,20,13,'#e30a17')}${crescent(8.4,6.5,3.1,'#fff','#e30a17')}${star(13.4,6.5,1.5,'#fff')}</g>`;
+    case 'pakistan': return `<g>${R(0,0,20,13,'#01411c')}${R(0,0,3.4,13,'#fff')}
+      ${crescent(11.6,5.4,2.9,'#fff','#01411c')}${star(15.4,3.6,1.2,'#fff')}</g>`;
+    case 'india': return `<g>${R(0,0,20,4.34,'#ff9933')}${R(0,4.34,20,4.33,'#fff')}${R(0,8.67,20,4.33,'#138808')}
+      <circle cx="10" cy="6.5" r="1.9" fill="none" stroke="#000080" stroke-width=".8"/>${ST(10,6.5,.6,'#000080')}</g>`;
+    case 'philippines': return `<g>${R(0,0,20,6.5,'#0038a8')}${R(0,6.5,20,6.5,'#ce1126')}
+      <polygon points="0,0 8.6,6.5 0,13" fill="#fff"/>${star(3.2,6.5,1.5,'#fcd116')}</g>`;
+    case 'morocco': return `<g>${R(0,0,20,13,'#c1272d')}<polygon points="10,3.2 11.6,7.9 16.5,7.9 12.6,10.8 14.1,15.5 10,12.6 5.9,15.5 7.4,10.8 3.5,7.9 8.4,7.9" fill="none" stroke="#006233" stroke-width="1"/></g>`;
+    case 'saudi': return `<g>${R(0,0,20,13,'#006c35')}${R(3,6.6,14,1.1,'#fff')}${R(4,4.4,12,1,'#fff')}</g>`;
+    case 'drc': return `<g>${R(0,0,20,13,'#007fff')}${star(4.6,3.6,2.2,'#f7d618')}
+      <path d="M0 13 L20 0" stroke="#ce1021" stroke-width="3"/></g>`;
+    case 'southafrica': return `<g>${R(0,0,20,6.5,'#de3831')}${R(0,6.5,20,6.5,'#002395')}
+      <path d="M0 0 L9 6.5 L0 13 Z" fill="#007a4d"/>
+      <path d="M0 1.6 L7.4 6.5 L0 11.4 Z" fill="#ffb612"/>
+      <path d="M2.2 3 L8 6.5 L2.2 10 Z" fill="#000"/></g>`;
+    case 'argentina': return `<g>${R(0,0,20,4.34,'#74acdf')}${R(0,4.34,20,4.33,'#fff')}${R(0,8.67,20,4.33,'#74acdf')}
+      ${ST(10,6.5,1.6,'#f6b40e')}</g>`;
+    default: return R(0,0,20,13,'#3b5a78');
+  }
+}
+
+const NEI={
+ canada:['usa'], usa:['canada','mexico','france'], mexico:['usa','colombia'],
+ colombia:['mexico','peru','brazil'], peru:['colombia','brazil'], brazil:['peru','colombia','argentina'],
+ argentina:['brazil'],
+ uk:['france'], france:['uk','spain','germany','italy','morocco','usa'],
+ spain:['france','morocco'], germany:['france','poland','italy','sweden'],
+ poland:['germany','sweden'], sweden:['germany','poland'], italy:['france','germany','turkey'],
+ turkey:['italy','iraq','iran','egypt','saudi'],
+ morocco:['spain','france','egypt','nigeria'], egypt:['morocco','italy','turkey','saudi','ethiopia'],
+ nigeria:['morocco','drc'], ethiopia:['egypt','kenya','saudi','drc'],
+ kenya:['ethiopia','drc','southafrica'], drc:['nigeria','ethiopia','kenya','southafrica'],
+ southafrica:['kenya','drc'],
+ saudi:['egypt','turkey','iraq','iran','ethiopia'], iraq:['turkey','saudi','iran'],
+ iran:['iraq','turkey','saudi','pakistan'],
+ pakistan:['iran','india','china'], india:['pakistan','china','indonesia'],
+ china:['pakistan','india','korea','vietnam'], korea:['china','japan'],
+ japan:['korea','philippines'], vietnam:['china','thailand'], thailand:['vietnam','indonesia'],
+ indonesia:['thailand','india','australia','philippines'], philippines:['japan','indonesia'],
+ australia:['indonesia','newzealand'], newzealand:['australia']
+};
+/* label offsets in map units (viewBox 1000x500) */
+const OFF={
+ canada:[-6,-16], usa:[0,16], mexico:[-8,12], colombia:[-16,6], peru:[-14,10],
+ brazil:[0,14], argentina:[-8,14],
+ uk:[-26,-6], france:[-30,2], spain:[-26,20], germany:[4,-18], poland:[28,-14],
+ sweden:[6,-18], italy:[14,18], turkey:[-4,-16],
+ morocco:[-16,4], egypt:[-16,14], nigeria:[0,12], ethiopia:[14,6], kenya:[16,16],
+ drc:[-8,14], southafrica:[0,16],
+ saudi:[10,18], iraq:[-12,-12], iran:[16,-12],
+ pakistan:[6,-14], india:[2,16], china:[0,-18], korea:[18,2], japan:[24,10],
+ vietnam:[10,18], thailand:[-8,12], indonesia:[12,10], philippines:[20,16],
+ australia:[0,16], newzealand:[0,12]
+};
+
+/* ================= state ================= */
+const S={phase:'pick',owner:{},army:{},sel:null,points:3,note:null};
+const $=s=>document.querySelector(s);
+const svg=$('#map'), gLands=$('#lands'), gLabels=$('#labels'), gLeaders=$('#leaders'), gFx=$('#fx');
+const msgEl=$('#msg'), turnLabel=$('#turnLabel'), turnDot=$('#turnDot'),
+      ptsNum=$('#ptsNum'), addBtn=$('#addBtn'), endBtn=$('#endBtn'), selInfo=$('#selInfo'),
+      endEl=$('#end'), startEl=$('#start');
+const C={}; MAP.list.forEach(c=>C[c.id]=c);
+const ELS={};
+
+/* ---------- sound ---------- */
+let AC=null;
+function beep(f,d,type){
+  try{
+    AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+    const o=AC.createOscillator(), g=AC.createGain();
+    o.type=type||'triangle'; o.frequency.value=f;
+    g.gain.value=.05; o.connect(g); g.connect(AC.destination);
+    o.start(); g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);
+    o.stop(AC.currentTime+d);
+  }catch(e){}
+}
+
+/* ---------- build ---------- */
+function labelW(n){ const d=String(n).length; return 16+4+(d*5.6+6); }
+function build(){
+  gLands.innerHTML=''; gLabels.innerHTML=''; gLeaders.innerHTML=''; gFx.innerHTML='';
+  MAP.list.forEach(c=>{
+    const g=document.createElementNS('http://www.w3.org/2000/svg','g');
+    g.setAttribute('class','c'); g.dataset.id=c.id;
+    const p=document.createElementNS('http://www.w3.org/2000/svg','path');
+    p.setAttribute('d',c.d); p.setAttribute('class','cpath');
+    g.appendChild(p); gLands.appendChild(g);
+    ELS[c.id]={g:g,path:p};
+
+    const off=OFF[c.id]||[0,0];
+    const lx=c.cx+off[0], ly=c.cy+off[1];
+    if(Math.hypot(off[0],off[1])>12){
+      const ln=document.createElementNS('http://www.w3.org/2000/svg','path');
+      ln.setAttribute('d',`M${c.cx} ${c.cy} L${lx} ${ly}`);
+      ln.setAttribute('class','leader'); gLeaders.appendChild(ln);
+    }
+    const lg=document.createElementNS('http://www.w3.org/2000/svg','g');
+    lg.setAttribute('class','lbl'); lg.dataset.id=c.id;
+    lg.setAttribute('transform',`translate(${lx} ${ly})`);
+    const W=labelW(2);
+    lg.innerHTML=`<rect class="bg" x="${-W/2}" y="-6.5" width="${W}" height="13" rx="3.5"></rect>
+      <svg x="${-W/2+1.4}" y="-5" width="16" height="10" viewBox="0 0 20 13">${flag(c.id)}</svg>
+      <text class="arm" x="${W/2-4}" y="3.2" text-anchor="end">2</text>`;
+    gLabels.appendChild(lg);
+    ELS[c.id].lbl=lg; ELS[c.id].lx=lx; ELS[c.id].ly=ly;
+    ELS[c.id].bg=lg.querySelector('.bg'); ELS[c.id].num=lg.querySelector('.arm');
+  });
+  svg.addEventListener('click',e=>{
+    const t=e.target.closest('[data-id]');
+    if(t&&t.dataset.id) tap(t.dataset.id);
+  });
+}
+
+/* ---------- render ---------- */
+function render(){
+  let counts={p:0,e1:0,e2:0};
+  MAP.list.forEach(c=>{
+    const e=ELS[c.id], o=S.owner[c.id], n=S.army[c.id];
+    e.g.setAttribute('class','c'+(o?' '+(o==='p'?'you':o):'')+(S.sel===c.id?' sel':'')+
+      (S.sel&&S.owner[S.sel]==='p'&&S.phase==='play'&&o!=='p'&&NEI[S.sel].includes(c.id)?' can':''));
+    if(o) counts[o]++;
+    const W=labelW(n);
+    e.bg.setAttribute('width',W); e.bg.setAttribute('x',-W/2);
+    e.bg.nextElementSibling.setAttribute('x',-W/2+1.4);
+    e.num.setAttribute('x',W/2-4); e.num.textContent=n;
+  });
+  $('#sYou').textContent=counts.p; $('#sE1').textContent=counts.e1; $('#sE2').textContent=counts.e2;
+  ptsNum.textContent=S.points;
+  addBtn.disabled=!(S.phase==='play'&&S.sel&&S.owner[S.sel]==='p'&&S.points>0);
+  endBtn.disabled=S.phase!=='play';
+  turnDot.style.background=S.phase==='play'?'var(--you)':(S.phase==='ai'?'var(--e1)':'var(--gold)');
+  turnLabel.textContent=S.phase==='play'?'Your turn':(S.phase==='ai'?'Enemy turn':'Pick');
+  if(S.phase==='pick'){ msgEl.textContent=S.note||'Pick a country to play'; selInfo.textContent='Tap a country to begin'; }
+  else if(S.phase==='play'){
+    msgEl.textContent=S.note||'Your turn';
+    selInfo.innerHTML=S.sel?`<b>${C[S.sel].name}</b> · ${S.army[S.sel]} armies`
+      :'Pick one of your countries';
+  } else if(S.phase==='ai'){ msgEl.textContent='Enemy is moving…'; selInfo.textContent='…'; }
+}
+function say(txt){
+  S.note=txt; msgEl.textContent=txt;
+  clearTimeout(S.noteT); S.noteT=setTimeout(()=>{S.note=null;render();},1700);
+}
+
+/* ---------- setup ---------- */
+function newGame(){
+  endEl.classList.remove('on');
+  S.phase='pick'; S.sel=null; S.points=3; S.note=null;
+  MAP.list.forEach(c=>{S.owner[c.id]=null;S.army[c.id]=2+Math.floor(Math.random()*2);});
+  build(); render();
+}
+function startAt(id){
+  S.owner[id]='p'; S.army[id]=6;
+  const ids=MAP.list.map(c=>c.id).filter(x=>x!==id).sort(()=>Math.random()-.5);
+  const e1=ids[0];
+  let e2=ids.find(x=>x!==e1&&!NEI[e1].includes(x)&&!NEI[id].includes(x));
+  if(!e2) e2=ids[1];
+  S.owner[e1]='e1'; S.army[e1]=5;
+  S.owner[e2]='e2'; S.army[e2]=5;
+  S.phase='play'; S.points=3; S.sel=id;
+  beep(620,.12); render();
+}
+
+/* ---------- actions ---------- */
+function tap(id){
+  if(S.phase==='pick'){ startAt(id); return; }
+  if(S.phase!=='play') return;
+  const o=S.owner[id];
+  if(o==='p'){ S.sel=(S.sel===id?null:id); beep(480,.06); render(); return; }
+  if(!S.sel||S.owner[S.sel]!=='p'){ say('Pick one of your countries first'); beep(180,.12); return; }
+  if(!NEI[S.sel].includes(id)){ say('That country is not a neighbor'); beep(180,.12); return; }
+  attack(S.sel,id,'p');
+}
+function fx(from,to){
+  const a=C[from], b=C[to];
+  const ln=document.createElementNS('http://www.w3.org/2000/svg','path');
+  ln.setAttribute('d',`M${a.cx} ${a.cy} L${b.cx} ${b.cy}`);
+  ln.setAttribute('class','fxline'); gFx.appendChild(ln);
+  setTimeout(()=>ln.remove(),600);
+}
+function attack(from,to,who){
+  fx(from,to);
+  const e=ELS[to];
+  e.g.classList.add('hit'); setTimeout(()=>e.g.classList.remove('hit'),420);
+  if(S.army[from]>S.army[to]){
+    const total=S.army[from];
+    S.owner[to]=who; S.army[to]=Math.max(1,Math.ceil(total/2));
+    S.army[from]=Math.max(1,Math.floor(total/2));
+    setTimeout(()=>{ e.g.classList.add('taken'); setTimeout(()=>e.g.classList.remove('taken'),650); },260);
+    if(who==='p'){ say('You took '+C[to].name+'!'); beep(760,.1); setTimeout(()=>beep(1040,.12),90); }
+    else{ say('Enemy took '+C[to].name); beep(150,.2); }
+    if(S.owner[to]==='p') S.sel=to;
+  } else {
+    S.army[from]=Math.max(1,S.army[from]-1);
+    S.army[to]=Math.max(1,S.army[to]-1);
+    if(who==='p'){ say('Not enough armies'); beep(140,.14); }
+  }
+  render(); checkEnd();
+}
+function addArmy(){
+  if(S.phase!=='play'||!S.sel||S.owner[S.sel]!=='p'||S.points<=0) return;
+  S.army[S.sel]++; S.points--; beep(680,.07); render();
+}
+function endTurn(){
+  if(S.phase!=='play') return;
+  S.phase='ai'; S.sel=null; render();
+  setTimeout(()=>{
+    ['e1','e2'].forEach(w=>{ if(S.phase!=='over') aiTurn(w); });
+    if(S.phase!=='over'){ S.phase='play'; S.points=3; S.note=null; }
+    render();
+  },700);
+}
+function ownedBy(w){ return MAP.list.filter(c=>S.owner[c.id]===w).map(c=>c.id); }
+function aiTurn(who){
+  const mine=ownedBy(who); if(!mine.length) return;
+  mine.sort((a,b)=>S.army[b]-S.army[a]);
+  S.army[mine[0]]++;
+  for(const from of mine){
+    const targets=NEI[from].filter(x=>S.owner[x]!==who).sort((a,b)=>S.army[a]-S.army[b]);
+    if(targets.length&&S.army[from]>S.army[targets[0]]&&Math.random()<.8){
+      attack(from,targets[0],who); return;
+    }
+  }
+  render();
+}
+function checkEnd(){
+  const n=ownedBy('p').length;
+  if(n===MAP.list.length){ S.phase='over'; showEnd(true); }
+  else if(n===0){ S.phase='over'; showEnd(false); }
+}
+function showEnd(won){
+  $('#endStars').textContent=won?'★ ★ ★':'★';
+  $('#endTitle').textContent=won?'You win!':'You lost';
+  $('#endSub').textContent=won?'Every country is yours.':'The enemy took everything.';
+  $('#againBtn').textContent='PLAY AGAIN';
+  endEl.classList.add('on');
+  if(won){ beep(660,.14); setTimeout(()=>beep(880,.14),130); setTimeout(()=>beep(1180,.26),270); }
+  else beep(160,.4);
+  render();
+}
+
+/* ---------- wiring ---------- */
+addBtn.addEventListener('click',addArmy);
+endBtn.addEventListener('click',endTurn);
+$('#againBtn').addEventListener('click',newGame);
+$('#playBtn').addEventListener('click',()=>{ startEl.classList.add('off'); beep(720,.1); });
+newGame();
+
+</script>
+</body>
+</html>
